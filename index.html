@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="es"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gente Saludable: dónde estamos y cómo seguimos</title>
+<style>:root{
+  --ink:#0E2340; --mute:#4F607A; --blue:#205599; --blue-d:#163C6E; --blue-m:#A9C1E3; --blue-s:#CFDDF1; --blue-l:#E8EFF9; --blue-xl:#F2F6FB;
+  --green:#99C221; --green-d:#587410; --green-l:#EEF5D6;
+  --noise:#D9622B; --noise-d:#A8431A; --noise-l:#FBE9DF;
+  --paper:#FFFFFF; --bg:#F5F8FC; --line:#C8D5E8; --line-s:#E1E9F4;
+  --font:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0A1B33;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+#stage{scroll-behavior:auto;position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;background:var(--bg)}
+.slide.on{display:block;animation:fadein .22s ease-out}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.slide h1{position:absolute;left:56px;top:28px;width:1040px;margin:0;font-size:33px;line-height:1.13;font-weight:700;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.body{position:absolute;left:56px;right:56px;top:120px;bottom:62px}
+.logo{position:absolute;right:48px;top:26px;width:116px;z-index:5}
+.chrome-foot{position:absolute;left:56px;right:48px;bottom:12px;height:40px;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mute);z-index:5}
+.chrome-foot .meta span+span{margin-left:10px;padding-left:10px;border-left:1px solid var(--line)}
+.rail{display:flex;align-items:center}
+.rail svg{display:block;overflow:visible}
+.rail button{all:unset;cursor:pointer;display:block}
+.tools{display:flex;gap:6px}
+.tools button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:12.5px;color:var(--mute)}
+.tools button:hover{background:var(--blue-l);color:var(--ink)}
+.tools button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* shared bits */
+.panel{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:6px;padding:16px 20px}
+.panel h3{margin:0 0 6px;font-size:19px;line-height:1.2}
+.panel p{margin:0 0 8px;font-size:16px;line-height:1.38}
+.panel .k{display:block;font-size:13.5px;font-weight:700;color:var(--blue-d);margin:10px 0 2px}
+.panel .k:first-of-type{margin-top:0}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--blue-l);color:var(--blue-d);border:1px solid var(--blue-s)}
+.badge.hyp{background:var(--noise-l);color:var(--noise-d);border-color:#F0C3AC}
+.badge.ok{background:var(--green-l);color:var(--green-d);border-color:#CFE08B}
+.strat{display:inline-block;font-size:13px;color:var(--mute);border-left:3px solid var(--green);padding:1px 0 1px 8px;margin-top:6px;line-height:1.3}
+.strat b{color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{all:unset;cursor:pointer;padding:5px 14px;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.note-small{font-size:13.5px;color:var(--mute);line-height:1.35}
+
+/* S1 */
+.s1-left{position:absolute;left:0;top:50px;width:470px}
+.s1-left .eyebrow{font-size:16px;color:var(--blue-d);font-weight:600;margin-bottom:14px}
+.s1-left h2{margin:0 0 18px;font-size:50px;line-height:1.04;letter-spacing:-.025em;font-weight:800;color:var(--ink)}
+.s1-left p{font-size:19px;line-height:1.4;margin:0 0 12px;color:#25395A;max-width:410px}
+.s1-hint{margin-top:26px;font-size:14.5px;color:var(--mute)}
+.s1-grid{position:absolute;right:0;top:0;width:650px;height:540px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:108px;gap:14px}
+.tile{all:unset;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;box-sizing:border-box;overflow:hidden}
+.tile:hover{border-color:var(--blue)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tile .ic{width:40px;height:40px;border-radius:50%;background:var(--blue-l);display:flex;align-items:center;justify-content:center}
+.tile.g .ic{background:var(--green-l)}
+.tile h3{margin:0;font-size:19px;line-height:1.18}
+.tile p{margin:0;font-size:15.5px;line-height:1.35;color:#25395A}
+.tile[aria-pressed=true]{border:2px solid var(--blue);padding:15px 15px 13px;background:var(--blue-xl)}
+.s1-detail{margin-top:14px;height:296px}
+.s1-detail .panel{height:100%;border-radius:14px;border-top-width:5px;padding:20px 24px}
+.s1-detail h3{font-size:26px;margin:0 0 12px}
+.s1-detail p{font-size:21px;line-height:1.42;margin:0 0 12px}
+/* S2 */
+.s2-left{position:absolute;left:0;top:0;width:610px;height:540px}
+.s2-right{position:absolute;left:640px;right:0;top:0;height:540px}
+.dotplot text{font-family:var(--font)}
+.dotplot .row{cursor:pointer}
+.dotplot .row:focus-visible{outline:none}
+.dotplot .row:focus-visible .band,.dotplot .row:hover .band{fill:var(--blue-l)}
+.dotplot .row.sel .band{fill:var(--blue-s)}
+.leg{display:flex;gap:18px;font-size:14px;color:var(--mute);margin:2px 0 0 4px;align-items:center}
+.leg i{display:inline-block;vertical-align:-3px;margin-right:6px}
+.items{margin-top:2px}
+.item{display:grid;grid-template-columns:1fr 170px 40px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line-s);font-size:15px}
+.item:last-child{border-bottom:0}
+.track{position:relative;height:16px}
+.track:before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.track .d{position:absolute;top:2px;width:12px;height:12px;border-radius:50%;margin-left:-6px;background:var(--blue)}
+.track .d.h{background:#fff;border:2px solid var(--blue);width:12px;height:12px;box-sizing:border-box}
+.item .v{font-weight:700;text-align:right}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.stat>b{font-size:28px;line-height:1;letter-spacing:-.02em}
+.stat span{display:block;font-size:14px;color:var(--mute);margin-top:3px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.chip b{color:var(--blue-d);font-size:inherit;letter-spacing:0}
+
+/* S3 */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:2px}
+.node{all:unset;cursor:pointer;box-sizing:border-box;flex:1;border:2px solid transparent;border-radius:8px;padding:12px 14px 11px;min-height:136px;display:flex;flex-direction:column;position:relative}
+.node:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.node.sel{border-color:var(--ink)}
+.node .st{font-size:16px;font-weight:700;line-height:1.18;color:var(--ink)}
+.node .th{font-size:15px;color:#25395A;line-height:1.3;margin-top:3px;flex:1}
+.dots{display:flex;gap:4px;margin-top:6px;align-items:center}
+.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--blue-d);display:block;box-sizing:border-box}
+.dots i.f{background:var(--blue-d)}
+.dots em{font-style:normal;font-size:13px;margin-left:4px;color:var(--ink);font-weight:600}
+.h3{background:#E8EFF9}.h4{background:#CFDDF1}.h5{background:#A9C1E3}.h6{background:#7FA3D4}
+.arrow{width:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.lab{font-size:14.5px;font-weight:700;color:var(--blue-d);margin:14px 0 7px}
+.band{display:flex;gap:10px}
+.band .node{min-height:104px;padding:10px 12px}
+.band .node.opp{background:var(--green-l);border-color:#CFE08B}
+.band .node.opp.sel{border-color:var(--ink)}
+.s3-panel{position:absolute;left:0;right:0;bottom:0;height:206px;display:grid;grid-template-columns:1.1fr 1.1fr .9fr;gap:22px}
+.s3-panel .panel{display:contents}
+.col{padding:2px 0}
+.s3-panel-box{position:absolute;left:0;right:0;bottom:0;height:224px}
+.s3-panel-box .panel{height:100%;padding:12px 20px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ph h3{margin:0}
+.cols3{display:grid;grid-template-columns:1.25fr 1.05fr .85fr;gap:26px}
+.s3-panel-box h3{font-size:18px;margin:0 0 4px}
+.s3-panel-box p{font-size:16px;line-height:1.36;margin:0}
+.s3-panel-box .k{margin-top:0!important}
+
+/* S4 */
+.s4-left{position:absolute;left:0;top:0;width:560px;height:540px}
+.s4-right{position:absolute;left:590px;right:0;top:0;height:540px}
+.hub text{font-family:var(--font)}
+.hub .sat{cursor:pointer}
+.hub .sat:focus-visible{outline:none}
+.hub .sat:focus-visible rect,.hub .sat:hover rect{stroke:var(--ink);stroke-width:2}
+.hub .sat.sel rect{stroke:var(--ink);stroke-width:2.5;fill:var(--blue-s)}
+.sigs{margin:0 0 10px}
+.sig{all:unset;cursor:pointer;display:grid;grid-template-columns:300px 1fr 30px;gap:8px;align-items:center;width:100%;box-sizing:border-box;padding:2px 4px;border-radius:4px;font-size:14.5px;line-height:1.2}
+.sig:hover{background:var(--blue-l)}
+.sig:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.sig.sel{background:var(--blue-s)}
+.sig .bar{height:12px;position:relative}
+.sig .bar i{position:absolute;left:0;top:0;height:12px;background:var(--blue);border-radius:0 4px 4px 0}
+.sig b{text-align:right;font-size:14.5px}
+.s4-detail{height:304px;overflow:hidden}
+
+/* S5 */
+.s5-svg{width:1168px;height:318px;display:block}
+.s5-svg text{font-family:var(--font)}
+.mk{cursor:pointer}
+.mk:focus-visible{outline:none}
+.mk:focus-visible circle.r,.mk:hover circle.r{stroke:var(--ink);stroke-width:3}
+.mk.sel circle.r{stroke:var(--ink);stroke-width:3.5}
+.s5-bar{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.s5-panel{position:absolute;left:0;right:0;bottom:0;height:212px}
+.s5-panel .panel{height:100%;padding:12px 20px}
+.s5-panel.cl .panel{border-top-color:var(--green)}
+.s5-panel h3{font-size:18px;margin:0}
+.s5-panel p{font-size:16px;line-height:1.38;margin:0}
+.s5-head{grid-column:1/4;display:flex;align-items:center;gap:10px;margin-bottom:-6px}
+.s5-head h3{flex:0 0 auto}
+
+/* S6 */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{all:unset;cursor:pointer;display:block;height:298px;position:relative;perspective:900px}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.card .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.card[aria-pressed=true] .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;padding:14px 15px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.card .f{border-top:4px solid var(--blue)}
+.card .b p{font-size:15px}
+.card .b{transform:rotateY(180deg);border-top:4px solid var(--green);background:#FBFDF4}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.18}
+.card p{margin:0 0 7px;font-size:15.5px;line-height:1.36;color:#25395A}
+.card .k{display:block;font-size:13.5px;font-weight:700;color:var(--blue-d);margin:8px 0 1px}
+.card .b .k{color:var(--green-d)}
+.card .tip{position:absolute;left:15px;bottom:10px;font-size:12.5px;color:var(--mute)}
+.card .oh{color:var(--noise-d)}
+.ex{position:absolute;left:0;right:0;bottom:0;height:212px;display:grid;grid-template-columns:350px 1fr;gap:20px}
+.ex .panel{height:100%;overflow:hidden}
+.ex .how{font-size:14.5px;line-height:1.38;color:#25395A}
+.ex .how ol{margin:6px 0 0 18px;padding:0}
+.exform{display:flex;gap:8px;margin:2px 0 8px}
+.exform input{flex:1;font:inherit;font-size:15.5px;padding:7px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.btn{font-size:15px;padding:7px 14px;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:6px}
+.btn:hover{background:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--blue-d)}
+.btn.ghost:hover{background:var(--blue-l)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:13.5px;align-items:center;color:var(--mute)}
+.sug button{font-size:13.5px;padding:2px 10px;border-radius:999px;border:1px dashed var(--blue-m);background:#fff;color:var(--blue-d)}
+.sug button:hover{background:var(--blue-l)}
+.exlist{list-style:none;margin:0;padding:0;max-height:98px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:3px 14px}
+.exlist li{display:flex;align-items:center;gap:7px;font-size:14.5px;line-height:1.25;padding:2px 6px;border-radius:4px;background:var(--noise-l)}
+.exlist li.done{background:var(--green-l)}
+.exlist li label{display:flex;gap:6px;align-items:center;cursor:pointer;flex:1}
+.exlist li input{accent-color:var(--blue-d);width:16px;height:16px}
+.exlist li button{all:unset;cursor:pointer;color:var(--mute);font-size:15px;padding:0 4px}
+.excount{font-size:14px;color:var(--mute);margin-left:auto}
+
+/* S7 */
+.stairs{position:absolute;left:0;top:0;width:700px;height:540px;display:flex;align-items:flex-end;gap:6px}
+.step{all:unset;cursor:pointer;flex:1;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-top:5px solid var(--blue-m);border-radius:6px 6px 0 0;padding:10px 10px 12px;display:flex;flex-direction:column;justify-content:flex-start;position:relative}
+.step:hover{border-color:var(--blue)}
+.step:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.step.sel{background:var(--blue);color:#fff;border-color:var(--blue);border-top-color:var(--green)}
+.step .t{font-size:15.5px;font-weight:700;line-height:1.2}
+.step .w{font-size:13px;margin-top:6px;color:var(--mute);line-height:1.25}
+.step.sel .w{color:#DCE7F5}
+.step .when{position:absolute;bottom:8px;left:10px;font-size:12.5px;font-weight:700;color:var(--green-d)}
+.step.sel .when{color:#DDEB9C}
+.s7-panel{position:absolute;left:730px;right:0;top:0;height:540px}
+.s7-panel .panel{height:100%;overflow:hidden}
+.ev{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 4px}
+.ev .chip{font-size:13.5px;padding:2px 9px}
+.s7-panel .panel p{font-size:15.5px;line-height:1.36}
+
+/* S8 */
+.mflow{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;height:192px;position:relative}
+.mflow .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mflow .hd b{font-size:16px}
+.lanes{position:relative;height:150px}
+.lane{display:flex;gap:0;align-items:stretch}
+.st8{flex:1;border:1px solid var(--line);background:var(--blue-xl);padding:7px 9px;font-size:14px;line-height:1.22;position:relative;min-height:62px}
+.st8 b{display:block;font-size:14.5px}
+.st8 span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.st8+.st8{margin-left:-1px}
+.mflow.hoy .lane .st8{background:#fff}
+.gap{position:absolute;left:0;right:0;font-size:13px;color:var(--noise-d);font-weight:600}
+.protos{position:absolute;left:0;top:206px;width:560px;height:330px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.proto{all:unset;cursor:pointer;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue-m);border-radius:6px;padding:12px 14px}
+.proto:hover{border-color:var(--blue)}
+.proto:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.proto.sel{border-color:var(--blue);border-left-color:var(--blue);background:var(--blue-l)}
+.proto b{font-size:17px;display:block;line-height:1.2}
+.proto span{font-size:14.5px;color:var(--mute);display:block;margin-top:4px;line-height:1.3}
+.proto em{font-style:normal;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--green-d)}
+.s8-panel{position:absolute;left:580px;right:0;top:206px;height:330px}
+.s8-panel .panel{height:100%;overflow:hidden}
+.s8-panel ul{margin:2px 0 0 18px;padding:0;font-size:15.5px;line-height:1.38}
+.s8-panel li{margin-bottom:3px}
+
+/* S9 */
+.fun{position:absolute;left:0;top:0;width:560px;height:540px;display:flex;flex-direction:column;gap:7px}
+.fs{all:unset;cursor:pointer;box-sizing:border-box;background:var(--blue-s);border:2px solid transparent;border-radius:6px;padding:8px 14px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.fs:hover{border-color:var(--blue)}
+.fs:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fs.sel{border-color:var(--ink)}
+.fs b{font-size:18px;line-height:1.15}
+.fs span{font-size:14.5px;color:#25395A;margin-top:2px;line-height:1.25}
+.fs .tag{align-self:flex-start;margin-top:4px}
+.s9-panel{position:absolute;left:590px;right:0;top:0;height:540px}
+.s9-panel .panel{height:100%;overflow:hidden}
+.s9-panel .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.s9-panel .two>div{background:var(--blue-xl);border-radius:6px;padding:10px 12px}
+.s9-panel .two b{display:block;font-size:14px;color:var(--blue-d);margin-bottom:3px}
+.s9-panel .two p{font-size:15px;margin:0}
+
+/* S10 */
+.rm{position:absolute;left:0;right:0;top:0}
+.rm table{width:100%;border-collapse:separate;border-spacing:8px 6px;table-layout:fixed;margin:-8px}
+.rm th{font-size:16px;text-align:left;vertical-align:bottom;padding:2px 4px;font-weight:700}
+.rm th small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:1px}
+.rm th.row{font-size:15px;color:var(--blue-d);vertical-align:middle}
+.cell{all:unset;cursor:pointer;display:flex;gap:9px;align-items:flex-start;box-sizing:border-box;width:100%;min-height:50px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14.5px;line-height:1.25;align-items:center}
+.cell:hover{border-color:var(--blue)}
+.cell:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.cell .cb{flex:none;width:18px;height:18px;border:2px solid var(--blue);border-radius:4px;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff}
+.cell[aria-checked=true]{background:var(--green-l);border-color:#CFE08B}
+.cell[aria-checked=true] .cb{background:var(--green-d);border-color:var(--green-d)}
+.cell[aria-checked=true] .cb:after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.prog{height:6px;background:var(--line-s);border-radius:3px;margin-top:4px;overflow:hidden}
+.prog i{display:block;height:6px;background:var(--green);width:0;transition:width .3s}
+.decs{position:absolute;left:0;right:0;bottom:0;height:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dec{all:unset;cursor:pointer;box-sizing:border-box;background:var(--blue);color:#fff;border-radius:8px;padding:10px 16px;display:flex;flex-direction:column;gap:3px;border:3px solid var(--blue)}
+.dec:hover{background:var(--blue-d)}
+.dec:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dec b{font-size:17px;line-height:1.18}
+.dec span{font-size:14px;color:#DCE7F5;line-height:1.3}
+.dec .ap{margin-top:auto;font-size:13.5px;font-weight:700;color:#fff}
+.dec[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--green)}
+.dec[aria-pressed=true] span{color:#25395A}
+.dec[aria-pressed=true] .ap{color:var(--green-d)}
+
+/* overlays */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.3;padding:6px 10px;border-radius:6px;max-width:300px;opacity:0;transition:opacity .08s}
+#notes,#src{position:fixed;z-index:40;background:#fff;color:var(--ink);font-size:16px;line-height:1.45}
+#notes{left:0;right:0;bottom:0;max-height:36vh;overflow:auto;padding:14px 28px;border-top:4px solid var(--green);display:none}
+#notes h4{margin:0 0 4px;font-size:15px;color:var(--blue-d)}
+#notes ul{margin:0;padding-left:20px}
+#src{inset:5vh 8vw;overflow:auto;padding:22px 30px;border-radius:10px;border:2px solid var(--blue);display:none}
+#src h2{margin:0 0 10px;font-size:24px}
+#src h4{margin:16px 0 4px;font-size:16px;color:var(--blue-d)}
+#src ul{margin:0;padding-left:20px;font-size:15px}
+#src li{margin-bottom:3px}
+#src .x{position:sticky;top:0;float:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* reader (small screens) */
+body.reader{background:var(--bg);overflow:auto}
+body.reader #stage{position:static;width:auto;height:auto;transform:none!important;overflow:visible}
+body.reader .slide{display:block;position:relative;width:1280px;height:720px;margin:0 0 14px;border-bottom:2px solid var(--line)}
+body.reader .slide.on{animation:none}
+body.reader .chrome-foot{display:none}
+body.reader .logo{display:none}
+@media (prefers-reduced-motion:reduce){
+  .slide.on{animation:none}.card .in{transition:none}.prog i{transition:none}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{background:#fff;height:auto}
+  #stage{position:static!important;transform:none!important;width:1280px;height:auto;overflow:visible}
+  .slide{display:block!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page;animation:none!important}
+  .chrome-foot,.logo,#notes,#src,#tip{display:none!important}
+}
+
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cm{background:var(--blue-xl);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:66px;display:flex;flex-direction:column;gap:3px}
+.cm.set{background:var(--green-l);border-color:#CFE08B}
+.cm b{font-size:14px;color:var(--blue-d)}
+.cm .ct{font-size:15px;font-weight:600;line-height:1.2}
+.cm input{font:inherit;font-size:14.5px;border:1px solid var(--line);border-radius:4px;padding:4px 7px;background:#fff;color:var(--ink);width:100%}
+.cm em{font-style:normal;font-size:12.5px;color:var(--green-d);font-weight:600}
+
+/* ===== FORMATO NUEVO: logros, temas, entrevistas, objetivos ===== */
+.lg-grid{position:absolute;right:0;top:0;width:660px;height:540px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.lg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px}
+.lg.g{border-color:#CFE08B;background:linear-gradient(#fff,#F8FBEC)}
+.lgi{width:52px;height:52px;border-radius:50%;background:var(--blue-l);display:flex;align-items:center;justify-content:center}
+.lgi svg{width:28px;height:28px}
+.lg.g .lgi{background:var(--green-l)}
+.lg h3{margin:4px 0 0;font-size:23px;line-height:1.18}
+.lg p{margin:0;font-size:17.5px;line-height:1.35;color:#25395A}
+.lgn{display:flex;gap:16px;margin-top:auto}
+.lgn b{display:block;font-size:34px;line-height:1;color:var(--green-d);letter-spacing:-.02em}
+.lgn span{display:block;font-size:14px;color:var(--mute);margin-top:3px;line-height:1.2}
+.lgc{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.lgc span{background:var(--green-l);border:1px solid #CFE08B;color:var(--green-d);font-weight:700;font-size:16px;border-radius:10px;padding:8px 12px}
+.s1-left{top:90px}
+.s1-left h2{font-size:54px}
+.s1-left p{font-size:20px}
+
+.t-wrap{position:absolute;left:56px;right:56px;top:100px;bottom:62px}
+.t-blk{position:absolute;top:0;width:calc((100% - 14px)/2);height:346px;border-radius:14px;background:#fff;overflow:hidden;border:1px solid var(--line)}
+.t-blk.ok{left:0;border-color:#CFE08B}.t-blk.fa{right:0;border-color:#F0C3AA}
+.t-hd{height:58px;display:flex;align-items:center;gap:12px;padding:0 22px;font-size:25px;font-weight:700;color:#fff}
+.t-blk.ok .t-hd{background:var(--green-d)}.t-blk.fa .t-hd{background:var(--noise-d)}
+.t-row{display:flex;gap:18px;padding:18px 22px 0}
+.t-m{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.t-g{position:relative;width:116px;height:116px}
+.t-g b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:27px;color:var(--green-d)}
+.t-g small{font-size:13px;font-weight:600;margin-left:2px}
+.t-lab{font-size:19px;font-weight:600;line-height:1.2;max-width:240px}
+.t-src{font-size:14px;color:var(--mute)}
+.t-big{font-size:52px;font-weight:700;line-height:1;color:var(--noise-d)}.t-big.gr{color:var(--green-d)}
+.t-big small{font-size:24px;font-weight:600;color:var(--mute)}
+.t-spacer{height:48px}
+.t-pd{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:300px;min-height:48px;align-content:center}
+.t-pd i{width:19px;height:19px;border-radius:50%;border:2px solid #E6B79F;background:#fff}
+.t-pd i.f{background:var(--noise);border-color:var(--noise)}
+.t-pd i.f.ok{background:var(--green);border-color:#7EA818}
+.t-foot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:10px 18px 0}
+.t-foot span{font-size:13.5px;font-weight:600;background:var(--green-l);color:var(--green-d);border:1px solid #CFE08B;border-radius:999px;padding:3px 11px}
+.t-steps{position:absolute;left:0;right:0;top:360px;height:198px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:16px 24px}
+.t-sh h2,.ob-r h2{margin:0;font-size:25px;font-weight:700;color:var(--blue)}
+.t-bar{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.t-track{flex:1;height:18px;border-radius:9px;background:#E3ECF8;overflow:hidden}
+.t-fill{height:100%;background:linear-gradient(90deg,var(--green),#7EA818);border-radius:9px;transition:width .45s ease}
+.t-pct{font-size:22px;font-weight:700;color:var(--green-d);min-width:84px;text-align:right}
+.t-ck{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.t-st{font:inherit;font-weight:600;display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);background:#F7FAFE;border-radius:12px;padding:10px 16px;font-size:19px;line-height:1.2;min-height:78px;cursor:pointer;color:var(--ink)}
+.t-bx{flex:none;width:34px;height:34px;border-radius:9px;border:3px solid var(--blue);background:#fff;display:flex;align-items:center;justify-content:center}
+.t-bx svg{opacity:0}
+.t-st[aria-checked=true]{background:var(--green-l);border-color:#BBD66B}
+.t-st[aria-checked=true] .t-bx{background:var(--green-d);border-color:var(--green-d)}
+.t-st[aria-checked=true] .t-bx svg{opacity:1}
+.t-st:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ov-l{font-size:15px;font-weight:600;color:var(--blue-d);white-space:nowrap}
+
+/* entrevistas */
+.en-ok{padding:14px 22px 0}
+.en-big{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.en-big b{font-size:56px;line-height:1;color:var(--green-d);letter-spacing:-.02em}
+.en-big span{font-size:17.5px;font-weight:600;line-height:1.25}
+.en-ok ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.en-ok li{display:flex;align-items:center;gap:9px;font-size:16.5px;font-weight:600;line-height:1.2}
+.en-ok li svg{flex:none}
+.en-fa{padding:16px 22px 0;display:grid;gap:13px}
+.en-r{display:grid;grid-template-columns:268px 1fr 78px;align-items:center;gap:12px}
+.en-l{font-size:16.5px;font-weight:600;line-height:1.15}
+.en-l em{font-style:normal;font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
+.en-b{height:16px;border-radius:8px;background:#F6DCCD;overflow:hidden}
+.en-b i{display:block;height:100%;background:var(--noise);border-radius:8px}
+.en-r>b{font-size:24px;color:var(--noise-d);text-align:right}
+.en-r>b small{font-size:13px;font-weight:600;color:var(--mute)}
+.en-people{top:314px;height:244px;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:20px 28px}
+.en-p{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.en-p i{width:32px;height:32px;border-radius:50% 50% 8px 8px;border:3px solid var(--blue);background:#fff}
+.en-p i.f{background:var(--blue)}
+.en-t{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left}
+.en-t b{font-size:44px;color:var(--blue);letter-spacing:-.02em;white-space:nowrap}
+.en-t span{font-size:19px;font-weight:600;line-height:1.3;max-width:560px}
+
+/* objetivos */
+.ob-l{position:absolute;left:0;top:0;width:536px;bottom:0}
+.ob-r{position:absolute;right:0;top:0;width:618px;bottom:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.ob-r h2{margin-bottom:10px}
+.ob-list{display:grid;gap:8px}
+.t-st.ob{min-height:88px;font-size:20px}
+.t-st.ob b{display:block;font-weight:700}
+.t-st.ob em{display:block;font-style:normal;font-weight:500;font-size:15.5px;color:var(--mute);margin-top:2px}
+.ob-r .cm{min-height:96px}
+.ob-r .cm b{font-size:15px}
+.ob-r .cm .ct{font-size:16px}
+.ovr{position:absolute;left:0;right:0;top:-38px;height:24px;display:flex;align-items:center;gap:14px}
+.ovr .t-track{height:14px}
+.ov-p{font-size:17px;color:var(--green-d);min-width:70px;text-align:right}
+
+.s2-right .panel{padding:12px 18px}
+.s2-right .panel h3{margin:0 0 4px}
+.s2-right .panel p{font-size:14.5px!important;line-height:1.3;margin:4px 0}
+.s2-right .item{padding:3px 0;font-size:14.5px;line-height:1.2}
+.s2-right .stats{gap:8px;margin-top:8px}
+.s2-right .stat{padding:7px 14px}
+.s2-right .stat>b{font-size:26px}
+.s2-right .stat span{font-size:13.5px;margin-top:2px;line-height:1.25}
+.s2-right .chip{font-size:13px;padding:2px 9px}
+.s2-right .chips{gap:5px;margin-top:4px}
+
+.cm.t{background:var(--blue-xl)}
+.cm.com{background:var(--blue-l);border:2px solid var(--blue)}
+.cm.com .ct{color:var(--blue-d)}
+.cm.com em{color:var(--blue-d)}
+.cm.t em{color:var(--mute);font-weight:600}
+.ob-r .cm .ct{font-size:15.5px;line-height:1.2}
+.ob-r .cm em{font-size:12.5px;margin-top:auto}
+
+/* calendario para redes */
+.rd-grid{display:grid;grid-template-columns:132px repeat(12,1fr);gap:5px;position:absolute;left:0;right:0;top:0}
+.rd-h{font:inherit;font-weight:700;font-size:15px;color:var(--blue-d);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 0;cursor:pointer}
+.rd-h.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rd-l{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;line-height:1.15;padding-right:4px}
+.rd-c{font:inherit;font-size:12.5px;font-weight:600;line-height:1.15;height:50px;border-radius:8px;border:1.5px solid transparent;padding:4px 5px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rd-c.b{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue-s)}
+.rd-c.c{background:#DCE8F7;color:var(--blue-d);border-color:var(--blue)}
+.rd-c.v{background:var(--green-l);color:var(--green-d);border-color:#CFE08B}
+.rd-c.n{background:#F2F6FB;color:#25395A;border-color:var(--line)}
+.rd-c.g{background:#F4F8E6;color:var(--green-d);border-color:#DDE9B8}
+.rd-c.on{box-shadow:0 0 0 3px var(--blue);}
+.rd-c:focus-visible,.rd-h:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rd-d{position:absolute;left:0;right:0;top:328px;height:230px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:12px 20px}
+.rd-dh{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.rd-dh b{font-size:28px;color:var(--blue)}
+.rd-dh span{font-size:21px;font-weight:700}
+.rd-cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.rd-cols em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.rd-cols p{margin:0;font-size:15.5px;line-height:1.3}
+.rd-ex{grid-column:1/-1;background:var(--green-l);border:1px solid #CFE08B;border-radius:8px;padding:6px 12px}
+.rd-ex em{color:var(--green-d)}
+.rd-ex p{font-weight:700;color:var(--green-d)}
+</style></head><body>
+<div id="stage" aria-live="off">
+<img class="logo" alt="Gente Saludable" src="data:image/png;base64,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">
+
+<section class="slide" id="s1" aria-label="Diapositiva 1">
+  <h1 style="visibility:hidden">Dónde estamos y cómo seguimos</h1>
+  <div class="body">
+    <div class="s1-left">
+      <div class="eyebrow">Evaluación estratégica de Gente Saludable</div>
+      <h2>Dónde estamos y cómo seguimos</h2>
+      <p>Coordinación de Psicología, noviembre de 2026.</p>
+    </div>
+    <div class="lg-grid" id="logros"></div>
+  </div>
+</section>
+
+<section class="slide" id="s2" aria-label="Diapositiva 2">
+  <h1>Cuestionario: 19 personas respondieron</h1>
+  <div class="body">
+    <div class="s2-left">
+      <div id="dot"></div>
+      <div class="leg"><span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#205599"/></svg> Promedio de las 19 personas</span><span><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#205599" stroke-width="2"/></svg> Sin las 3 respuestas "todo 5" (16)</span></div>
+      <p class="note-small" style="margin:10px 4px 0">Escala de 1 a 5. Termómetro del grupo, nunca de una persona: leerlo como orientación.</p>
+    </div>
+    <div class="s2-right">
+      <div class="panel" id="dimpanel" aria-live="polite"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s3" aria-label="Diapositiva 3">
+  <h1>Entrevistas privadas: 26 entrevistas realizadas</h1>
+  <div class="t-wrap" id="s3wrap"></div>
+</section>
+
+<section class="slide" id="s4" aria-label="Diapositiva 4">
+  <h1>Mapa de la central: el recorrido de un chequeo y dónde se traba</h1>
+  <div class="body">
+    <div class="lab" style="margin-top:0">Recorrido de un chequeo. Cuanto más oscuro, en más entrevistas apareció (de 7).</div>
+    <div class="flow" id="flow"></div>
+    <div class="lab">Lo que cruza toda la central</div>
+    <div class="band" id="band"></div>
+    <div class="s3-panel-box"><div class="panel" id="s3panel" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Diapositiva 5">
+  <h1>Mapa de los clientes: lo que se repite y lo propio de cada uno</h1>
+  <div class="body">
+    <div class="s4-left"><div id="hub"></div></div>
+    <div class="s4-right">
+      <div class="lab" style="margin-top:0">Lo que se repite en los clientes (de 19 conversaciones de campo)</div>
+      <div class="sigs" id="sigs"></div>
+      <div class="panel s4-detail" id="s4panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s6" aria-label="Diapositiva 6">
+  <h1>Interferencias: dónde se pierde el mensaje entre quien pide y quien recibe</h1>
+  <div class="body">
+    <div class="s5-bar"><div class="seg" role="group" aria-label="Ver el flujo"><button id="mHoy" aria-pressed="true">Hoy</button><button id="mCiclo" aria-pressed="false">Con ciclo cerrado</button></div><span class="note-small" id="s5hint">Un clic en cada punto naranja muestra qué pasa y cómo se cierra.</span></div>
+    <div id="s5svg"></div>
+    <div class="s5-panel" id="s5panelwrap"><div class="panel" id="s5panel" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s7" aria-label="Diapositiva 7">
+  <h1>Lo que hoy se intenta para arreglarlo, a veces lo mantiene</h1>
+  <div class="body">
+    <div class="cards" id="cards"></div>
+    <div class="ex">
+      <div class="panel">
+        <h3>Ejercicio en vivo, 3 minutos</h3>
+        <div class="how">Se conoce un problema por su solución: no se pregunta por qué ocurre, sino cómo funciona. Entonces:
+          <ol><li>Cada uno dice cómo empeoraría el servicio a propósito.</li><li>Se anota.</li><li>Se marca lo que ya hacemos sin querer.</li></ol></div>
+      </div>
+      <div class="panel" style="border-top-color:var(--noise)">
+        <div class="exform"><input id="exin" type="text" placeholder="Escribir una forma de empeorar el servicio" aria-label="Forma de empeorar el servicio"><button class="btn" id="exadd">Agregar</button><button class="btn ghost" id="exclr">Vaciar</button></div>
+        <div class="sug" id="sug"><span>Ejemplos:</span></div>
+        <ul class="exlist" id="exlist"></ul>
+        <div class="excount" id="excount" style="margin-top:4px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s8" aria-label="Diapositiva 8"><h1>Comunicación: lo que funciona y lo que se pierde</h1><div class="t-wrap" id="th0"></div></section>
+
+<section class="slide" id="s9" aria-label="Diapositiva 9"><h1>Reconocimiento y pertenencia: lo que suma y lo que falta</h1><div class="t-wrap" id="th1"></div></section>
+
+<section class="slide" id="s10" aria-label="Diapositiva 10">
+  <h1>Un protocolo unificado de procedimiento operativo en los clientes</h1>
+  <div class="body">
+    <div class="mflow hoy" id="mflow"></div>
+    <div class="protos" id="protos"></div>
+    <div class="s8-panel"><div class="panel" id="s8panel" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s11" aria-label="Diapositiva 11"><h1>Formación y crecimiento: un plan para todo el personal</h1><div class="t-wrap" id="th2"></div></section>
+
+<section class="slide" id="s12" aria-label="Diapositiva 12">
+  <h1>Ventas y crecimiento: partir de lo que ya se vende</h1>
+  <div class="body">
+    <div class="fun" id="fun" role="group" aria-label="Embudo de crecimiento"></div>
+    <div class="s9-panel"><div class="panel" id="s9panel" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s13" aria-label="Diapositiva 13">
+  <h1>Objetivos 2027: congreso, libro, taller y charlas</h1>
+  <div class="t-wrap" id="s13wrap"></div>
+</section>
+
+<section class="slide" id="s14" aria-label="Diapositiva 14">
+  <h1>Calendario para Redes: qué se publica cada mes</h1>
+  <div class="t-wrap" id="s14wrap"></div>
+</section>
+
+<section class="slide" id="s15" aria-label="Diapositiva 15">
+  <h1>Hoja de ruta: tres horizontes y tres decisiones para empezar</h1>
+  <div class="body">
+    <div class="ovr" id="ovr"></div>
+    <div class="rm" id="rm"></div>
+    <div class="decs" id="decs"></div>
+  </div>
+</section>
+
+<div class="chrome-foot">
+  <div class="meta"><span>Gente Saludable</span><span>Coordinación de Psicología</span><span>Evaluación de clima 2026</span><span>Confidencial</span></div>
+  <div class="rail" id="rail"></div>
+  <div class="tools"><button id="bNotes" aria-pressed="false" title="Notas del presentador (N)">Notas</button><button id="bSrc" title="Fuentes (S)">Fuentes</button><button id="bFs" title="Pantalla completa (F)">Pantalla completa</button></div>
+</div>
+</div>
+<div id="tip" role="tooltip"></div>
+<div id="notes" aria-live="polite"></div>
+<div id="src" role="dialog" aria-label="Fuentes"></div>
+<div class="sr" aria-live="polite" id="sr"></div>
+
+<script>
+/* ===== DATOS Y TEXTOS (sin nombres de personas ni de clientes) ===== */
+const F = n => (Math.round(n*10)/10).toFixed(1).replace(".",",");
+const F2 = n => (Math.round(n*100)/100).toFixed(2).replace(".",",");
+
+const TITLES = [
+ "Dónde estamos y cómo seguimos","Cuestionario de clima","Entrevistas privadas","Mapa de la central","Mapa de los clientes","Interferencias","Intentos de solución",
+ "Comunicación","Reconocimiento y pertenencia","Protocolo unificado en clientes","Formación y crecimiento","Ventas y crecimiento","Objetivos 2027","Calendario para Redes","Hoja de ruta"
+];
+
+const LOGROS = [
+ {t:"Finanzas más ordenadas", g:false, p:"Pagos y cobros actualizados, y gasto controlado.", ic:"coin"},
+ {t:"Plataforma de historias clínicas y aptos", g:false, p:"Creada por Psicología y aprobada por los socios.", ic:"doc"},
+ {t:"Un clima con bases sólidas", g:true, nums:[["4,4","claridad de rol"],["4,3","carga de trabajo"],["4,3","satisfacción"]], ic:"sun"},
+ {t:"Gestos que se notan", g:true, chips:["Obsequio de cumpleaños","Cena de fin de año · 11/12/2026"], ic:"gift"}
+];
+
+/* Cuestionario n=19 y n=16 (sin las 3 respuestas "todo 5"). Calculado del Excel del 24/11. */
+const ITEMS = [
+ [1,"Recibo a tiempo la información que necesito",4.05,3.88],
+ [2,"Sé a quién preguntar y obtengo respuesta",4.21,4.06],
+ [3,"En el equipo se comparten con claridad avances y pendientes",3.89,3.69],
+ [4,"Las instrucciones son claras y precisas",4.16,4.00],
+ [5,"Los socios y responsables escuchan mis ideas",4.16,4.00],
+ [6,"Mi carga es razonable y está bien distribuida",4.11,3.94],
+ [7,"Tengo tareas suficientes para aprovechar mi tiempo",4.58,4.50],
+ [8,"Sé cuáles son mis funciones",4.68,4.62],
+ [9,"Sé quién me cubre y a quién cubro",4.05,3.88],
+ [10,"Las tareas corresponden a mi puesto",4.47,4.38],
+ [11,"Mi trabajo es valorado y reconocido",3.79,3.56],
+ [12,"Recibo comentarios que me ayudan a mejorar",3.84,3.62],
+ [13,"Tengo los recursos y el espacio necesarios",4.16,4.00],
+ [14,"Mi horario y mis descansos son adecuados",4.16,4.00],
+ [15,"Me siento parte del equipo",4.16,4.00],
+ [16,"Hay buen trato y respeto entre las personas",4.32,4.19],
+ [17,"Me siento motivado/a para dar lo mejor",4.16,4.00],
+ [18,"Recomendaría Gente Saludable para trabajar",4.11,3.94]
+];
+const DIMS = [
+ {n:"Claridad de rol", i:[8,9,10], a:4.4, b:4.3, txt:"Las personas saben qué hacen. La parte menos clara es quién cubre a quién, que en las entrevistas de la central apareció con más fuerza."},
+ {n:"Carga y tareas", i:[6,7], a:4.3, b:4.2, txt:"La carga se siente razonable y hay tareas suficientes."},
+ {n:"Pertenencia y trato", i:[15,16,17,18], a:4.2, b:4.0, txt:"Hay buen trato. La sede central tiende a sentir más pertenencia que planta y clientes."},
+ {n:"Escucha de los socios", i:[5], a:4.2, b:4.0, txt:"Una pregunta: se sienten escuchados. Bajó un poco al sumar las últimas respuestas."},
+ {n:"Recursos y horario", i:[13,14], a:4.2, b:4.0, txt:"Espacio, recursos y descansos adecuados en general; los pedidos puntuales aparecen en las entrevistas."},
+ {n:"Comunicación", i:[1,2,3,4], a:4.1, b:3.9, txt:"Compartir avances y pendientes es lo más bajo del bloque. En la central la comunicación tiende a estar más baja que en planta y clientes."},
+ {n:"Reconocimiento y feedback", i:[11,12], a:3.8, b:3.6, txt:"Lo más bajo del cuestionario, en los dos grupos. Es la dimensión que más se puede mover con pasos baratos."}
+];
+const MOTIV = [["Crecimiento profesional",7],["Equilibrio vida y trabajo",6],["Ambiente y compañerismo",5],["Salario y beneficios",3],["Propósito y valores",1]];
+
+/* Mapa central: n de 7 entrevistas */
+const T = {
+ T1:{n:4, nm:"Agendamiento sin tope ni aviso",
+  q:"Hay días de hasta 38 pacientes avisados el mismo día. Quien llega temprano espera cerca de dos horas y el plazo de 48 h para entregar no se cumple. Se probaron franjas de una hora y un tope de 25 por día: funcionó cuando la empresa colaboró.",
+  s:"Un calendario compartido con tope y franjas, y un ritmo de aviso con la empresa. Empezar por un cliente piloto y devolverle el calendario para que lo complete él.",
+  o:"En 30 días: un cliente piloto con tope diario, franjas y confirmación del día anterior.",
+  st:["13","Golpear la hierba","probar con uno antes de extender"], st2:["30","Invertir anfitrión e invitado","RR. HH. del cliente co-dueño del turno"]},
+ T2:{n:4, nm:"Dos registros que no se cruzan",
+  q:"Existe la lista de agendados y otra de quienes vinieron, y no se comparan. Nombres y cédulas mal cargados complican después la facturación. Hoy se corrige a mano.",
+  s:"Una sola lista maestra: la misma planilla que se usa hoy, con una columna de estado (agendado, vino, resultado entregado, facturado).",
+  o:"En 30 días: lista maestra en el cliente piloto. En 90 días: en todos.",
+  st:["19","Quitar la leña de debajo de la olla","eliminar la causa, el doble registro"]},
+ T11:{n:4, nm:"Entrega lenta de aptos y resultados",
+  q:"Las empresas escriben todos los días por resultados y quien atiende pide disculpas. Hay un solo médico completando las historias y esa parte es la que más demora. Se espera un pico en diciembre.",
+  s:"Sacar de la ruta del médico todo lo que no sea acto médico (carga de datos), un aviso semanal a cada cliente con fecha comprometida y apoyo para el pico de diciembre (por confirmar).",
+  o:"En 30 días: aviso semanal a los clientes con más pendientes; apoyo del pico definido.",
+  st:["19","Quitar la leña de debajo de la olla","menos carga administrativa en el médico"]},
+ T4:{n:4, nm:"Archivo, escaneo y nube",
+  q:"Hay estudios de 2022 a 2025 sin escanear, se perdió la carpeta de un cliente grande, el drive lo controla una sola persona y se usa mucho papel. Algunas empresas no abren nubes externas.",
+  s:"Un drive propio de Gente Saludable con permisos repartidos, carpetas por cliente y año, y escaneo en tandas de una hora diaria. Resultados por correo para quienes no abren nubes.",
+  o:"En 90 días: drive propio con permisos y el escaneo al día desde 2025.",
+  st:["1","Cruzar el mar a espaldas del cielo","cambiar dentro de la rutina, con una hora diaria"]},
+ T3:{n:3, nm:"Facturación, cobranza y pagos",
+  q:"Hay facturas y notas pendientes de emisión y no siempre se sabe quién ya pagó. Ya se pasó a emisión semanal para algunos clientes y la regularización está planificada para enero.",
+  s:"Sostener lo que ya se reorganizó: emisión semanal para todos y una conciliación mensual de cobros contra facturas.",
+  o:"En 30 días: emisión semanal ampliada. En enero: regularización.",
+  st:["35","Estratagemas encadenadas","un escalón a la vez"]},
+ T5:{n:6, nm:"Dependencia de personas clave",
+  q:"Casi nadie sabe quién lo cubre si falta. Cuando se fue una persona de recepción, el filtro de turnos se perdió. Hay buenas señales: la cobertura cruzada en administración y una suplente propia en limpieza.",
+  s:"Copiar lo que ya funciona: un suplente por puesto y una ficha de una página con qué hace cada puesto, con quién y qué cierra y cuándo.",
+  o:"En 30 días: fichas de los puestos más críticos. En 90 días: un suplente por puesto.",
+  st:["14","Tomar prestado un cuerpo","reutilizar la cobertura cruzada que ya existe"]},
+ T6:{n:5, nm:"Comunicación y cierre de tareas",
+  q:"Faltan plazos en los pedidos, hay tareas que nadie da por terminadas y se enteran de los cambios por terceros. El equipo valida que los pedidos pasen por Coordinación como canal.",
+  s:"Todo pedido con tres datos: quién, qué, para cuándo; y se cierra con la palabra «hecho». Los socios presentan formalmente el canal.",
+  o:"En 30 días: el formato de tres datos en uso y un ritual mensual de cierre.",
+  st:["7","Crear algo de la nada","un nombre propio: el «ciclo cerrado»"]},
+ T7:{n:5, nm:"Roles administrativo y médico",
+  q:"Piden separar funciones sin volver rígido el puesto. Hay mezcla en el trato con pacientes. Tendencia positiva: se redirigen tareas que no eran del área y el cierre semanal de recepción a administración funciona.",
+  s:"Dos carriles claros, administrativo y médico, y extender el cierre semanal que ya funciona a las demás áreas.",
+  o:"En 90 días: manual de funciones de una página por puesto.",
+  st:["14","Tomar prestado un cuerpo","extender el cierre semanal que ya funciona"]},
+ T12:{n:3, nm:"Inducción y traspaso",
+  q:"Quienes llegaron nuevos aprendieron solos o con poca guía, y lo que sabe una persona no pasa a quien la reemplaza.",
+  s:"Una guía de ingreso de una página y un padrino de inducción por 30 días. Los traspasos se documentan.",
+  o:"En 90 días: guía de ingreso y padrino en el próximo ingreso.",
+  st:["1","Cruzar el mar a espaldas del cielo","una página, no un manual"]},
+ T8:{n:3, nm:"Infraestructura e insumos",
+  q:"Faltan sillas en los picos, la cocina necesita reordenarse, el depósito tiene humedad por una grieta y hay compras de limpieza pendientes. Se esperan equipos nuevos de radiología.",
+  s:"Una lista corta de cinco mejoras de bajo costo con fecha y responsable, revisada en el cierre mensual.",
+  o:"En 30 días: lista de cinco mejoras con fecha.",
+  st:["35","Estratagemas encadenadas","primero lo barato y visible"]},
+ T10:{n:4, nm:"Digitalización (oportunidad)", opp:true,
+  q:"Hay apertura para resultados por correo, firma electrónica y una plataforma con acceso por QR. Piden que primero se ordene el proceso y después se digitalice.",
+  s:"Primero la lista maestra y el drive propio; después resultados por correo con QR y firma electrónica. La plataforma provisoria aprobada es el primer paso.",
+  o:"En 3 a 12 meses: resultados por correo con QR y firma electrónica.",
+  st:["14","Tomar prestado un cuerpo","partir de Excel y correo que ya se usan"]}
+};
+const FLOW = [
+ ["Agenda","T1"],["Registro de asistencia","T2"],["Historia clínica y apto","T11"],["Archivo y escaneo","T4"],["Facturación y cobranza","T3"]
+];
+const BAND = ["T5","T6","T7","T12","T8","T10"];
+
+/* Clientes */
+const SIG = [
+ {k:"P7", n:12, nm:"Canal directo con Gente Saludable",
+  q:"Hoy todo pasa por el jefe directo y no hay un nexo como el de recursos humanos; a veces no se sabe a quién enviar un tema.",
+  s:"Un canal oficial que incluya a enfermería y una persona de contacto por cliente, presentada formalmente por los socios.", o:""},
+ {k:"P3", n:11, nm:"Tiempo disponible entre tareas",
+  q:"Los turnos son tranquilos y hay horas sin tareas asignadas, también para planillas e informes.",
+  s:"Usar ese tiempo para capacitación, charlas de prevención y datos para el informe anual del cliente.",
+  o:"Servicio posible: charlas de prevención e informe anual automático."},
+ {k:"P4", n:9, nm:"Equipamiento, espacio y uniforme",
+  q:"Piden mejor camilla, y un uniforme pensado para planta industrial (tela gruesa y reflectivo) en lugar del de centro de salud.",
+  s:"Una ficha de una página por cliente, completada en las visitas. Resolver primero lo de bajo costo, por ejemplo reubicar equipos que hoy sobran en la central.", o:""},
+ {k:"P5", n:9, nm:"Capacitación continua",
+  q:"Piden más charlas, prevención, primeros auxilios y temas nuevos.",
+  s:"Plan de formación y crecimiento: cursos y charlas con certificado, primero para el personal y después para clientes.",
+  o:"Servicio posible: cursos certificados para el cliente (fase 2)."},
+ {k:"P8", n:8, nm:"Funciones sin manual",
+  q:"Cuesta decir qué corresponde y qué no a cada puesto; se responde a lo que piden.",
+  s:"Manual de funciones de una página por puesto, armado con cada persona.", o:""},
+ {k:"P23", n:7, nm:"Cobertura de ausencias",
+  q:"Cuando falta quien está en el cliente, no siempre hay quién cubra y depende de avisar con tiempo.",
+  s:"Lista de suplentes por cliente y una tabla de tarifas de reemplazo acordada de antemano.", o:""},
+ {k:"P21", n:6, nm:"Chequeos anuales: coordinación e interior",
+  q:"En la temporada de chequeos falta coordinación con la empresa, sobre todo con el personal del interior.",
+  s:"Un calendario anual de chequeos compartido con recursos humanos del cliente y ciclo cerrado para el interior.",
+  o:"Es lo que más se vende: cuidarlo es cuidar el ingreso base."},
+ {k:"P11", n:5, nm:"Carga concentrada en el médico",
+  q:"Evaluaciones, seguimientos, informes, evaluaciones de riesgo, muchos mensajes y guardia permanente.",
+  s:"Horario de respuesta para lo no urgente y apoyo administrativo para informes.", o:""},
+ {k:"P12", n:5, nm:"Salud mental: primera respuesta",
+  q:"Un cliente preguntó quién responde a una persona en crisis de ansiedad. Hoy se llama a un colega y, si hay riesgo, se deriva.",
+  s:"Protocolo de primera respuesta y derivación (protocolo b). Un servicio de salud mental para clientes queda para más adelante.", o:""}
+];
+const CLI = [
+ {id:"c1", t:"Plantas de bebidas", p:"Controles de presión para trabajo en altura y espacios confinados con formularios creados por Gente Saludable, que el cliente ya adoptó. Es una base para ofrecer más."},
+ {id:"c2", t:"Multinacional con red nacional de sucursales", p:"Exige carga documental mensual en su plataforma (ya resuelta) y botiquines con encargado capacitado y registro digital. Son requisitos a tener en cuenta en la plataforma propia."},
+ {id:"c3", t:"Cliente con dos unidades", p:"Jornadas de unas 10 horas, pedido de un sábado libre rotativo, dos listas y devoluciones que tardan hasta 3 meses."},
+ {id:"c4", t:"Cliente de unos 300 con sedes en el interior", p:"Los chequeos anuales piden coordinación con el personal y los laboratorios del interior."},
+ {id:"c5", t:"Oficinas en Asunción y Concepción", p:"Hay tiempo disponible para planillas e informes: buen candidato al informe anual automático."},
+ {id:"c6", t:"Aceite de soja con acopios", p:"Laboratorios del interior: todavía falta información en el ciclo. Mismo flujo de ciclo cerrado."}
+];
+
+/* Interferencias */
+const NOISE = [
+ {id:"N1", x:470, nm:"Muchos canales y todo pasa por el jefe", ev:"12 de 19 (campo)",
+  q:"No hay un canal claro con Gente Saludable: el tema se manda a quien se tiene más cerca, o se pierde.",
+  e:"Se pierde tiempo y quien está en el cliente se siente aparte.",
+  c:"Un canal oficial por tipo de tema y una persona de contacto, presentada formalmente por los socios.",
+  ax:"Se comunica aunque no haya canal: el silencio dice que nadie escucha."},
+ {id:"N2", x:285, nm:"Pedidos sin plazo ni responsable", ev:"5 de 7 (central)",
+  q:"Se pide por mensaje, sin fecha ni nombre.",
+  e:"Hay tareas que nadie da por terminadas.",
+  c:"Los tres datos: quién, qué, para cuándo. Y se cierra con la palabra «hecho».",
+  ax:"Sintaxis: el mensaje sale incompleto, sin la parte que lo vuelve ejecutable."},
+ {id:"N5", x:570, nm:"Una persona como único canal", ev:"6 de 7 (central)",
+  q:"Lo que sabe una persona no está escrito; si falta, el filtro de turnos se pierde.",
+  e:"Quien llega nuevo aprende solo y por WhatsApp.",
+  c:"Una ficha de una página por puesto y un suplente.",
+  ax:"Sintaxis: un solo canal; si falla, no hay redundancia."},
+ {id:"N6", x:660, nm:"Cambios que llegan por terceros", ev:"5 de 7 (central)",
+  q:"Es el «teléfono descompuesto»: los cambios se conocen por otros y no por quien los decide.",
+  e:"Rumor, desconfianza y retrabajo.",
+  c:"Boletín mensual de una página y aviso al afectado antes de que el cambio ocurra.",
+  ax:"Sintaxis: ruido en el canal. Pragmática: la persona que se entera por otros lee que no cuenta."},
+ {id:"N3", x:855, nm:"Dos versiones de la verdad", ev:"4 de 7 (central)",
+  q:"La lista de agendados y la de quienes vinieron no se comparan.",
+  e:"Datos mal cargados y facturación difícil.",
+  c:"Lista maestra única, con una columna de estado que marca la recepción.",
+  ax:"Sintaxis: redundancia sin control; dos mensajes que dicen cosas distintas."},
+ {id:"N4", x:1060, nm:"El silencio también comunica", ev:"Hipótesis a conversar", hyp:true,
+  q:"Cuando un pedido o una consulta no recibe respuesta, quien preguntó interpreta algo («no importa»).",
+  e:"Reconocimiento y feedback es lo más bajo del cuestionario, y piden «que me tengan en cuenta».",
+  c:"Responder siempre, aunque sea «recibido, te confirmo el viernes».",
+  ax:"Pragmática: no se puede no comunicar; lo que se calla también dice algo."}
+];
+
+/* Intentos de solución (cartas) */
+const CARDS = [
+ {t:"Agendamiento", f:"Se aceptan todas las listas que llegan, y se piden disculpas el día en que se desborda.",
+  b:"Así la empresa aprende que mandar sin tope funciona, y el día difícil se repite.", d:"Tope y franjas con un cliente piloto, y devolverle el calendario para que él lo complete.", o:"Aceptar todas las listas por WhatsApp sin tope."},
+ {t:"Personas clave", f:"Se confía en la persona que sabe y se le pregunta siempre a ella.",
+  b:"Cuanto más se la consulta, más imprescindible se vuelve y menos se escribe lo que sabe.", d:"Una ficha de una página y un suplente por puesto. La persona clave es quien la escribe.", o:"No escribir nada: que solo una persona sepa cómo se hace."},
+ {t:"Resultados lentos", f:"Se responde cada consulta de la empresa cuando llega, con disculpas.",
+  b:"Atender consultas consume el tiempo que haría falta para entregar, y las consultas crecen.", d:"Un aviso semanal con fecha comprometida a cada cliente, antes de que pregunten.", o:"Responder cada consulta de forma personal, todos los días."},
+ {t:"Comunicación sin cierre", f:"Se insiste y se repiten los mensajes para asegurar que se hagan.",
+  b:"Más insistencia sin plazo no cierra nada: la persona hace lo que puede y nadie confirma.", d:"Quién, qué y para cuándo, y un «hecho» que cierra el ciclo.", o:"Pedir sin plazo y no confirmar nunca."},
+ {t:"Digitalizar", f:"Se piensa que una plataforma nueva va a resolver el desorden.",
+  b:"El sistema nuevo copia el desorden. Quienes lo usan piden primero ordenar.", d:"Primero lista maestra y drive propio; después, correo, QR y firma electrónica.", o:"Comprar la plataforma antes de ordenar el proceso."}
+];
+const SUG = ["Aceptar listas sin tope por WhatsApp","Que solo una persona sepa cómo se hace","No avisar cuando cambia algo"];
+
+const TALLERES = ["Nutrición","Psicología","Evaluación de riesgo","Ergonomía","Enfermería ocupacional"];
+
+/* Procesos */
+const FLOWS = {
+ hoy:[["Lista de agendados","WhatsApp y correo"],["Aviso a la empresa","sin tope"],["Lista de quienes vinieron","aparte"],["Resultado y devolución","sin seguimiento"],["Facturación","se corrige a mano"]],
+ ciclo:[["Agendado","lo carga la recepción"],["Confirmado","lo confirma el laboratorio"],["Vino","lo marca la recepción"],["Resultado cargado","lo carga el médico"],["Entregado y facturado","lo cierra administración"]]
+};
+const PROTO = [
+ {k:"a", t:"Urgencias en planta", s:"Pedido por el equipo de campo", e:"A redactar con el equipo médico",
+  qs:["¿A quién se llama primero?","¿Cuándo se llama a ambulancia o bomberos?","¿Quién acompaña al trabajador?","¿Qué pasa si se niega a ser trasladado? Propuesta del campo: dejarlo por escrito, con firma del encargado.","¿Cómo se informa al cliente y a Gente Saludable?"]},
+ {k:"b", t:"Crisis de ansiedad y derivación", s:"Primera respuesta en planta y derivación a especialistas", e:"Lo redacta Psicología con los médicos",
+  qs:["¿Cuál es la primera respuesta en planta, para no derivar a urgencias sin necesidad?","¿Cuándo se deriva y a quién (nutrición, otorrino, psicología, otras)?","¿Cómo se registra y se informa?","¿Quién autoriza y quién paga la derivación? (pendiente de aclarar)"]},
+ {k:"c", t:"Gestión de reposos", s:"Hoy un cliente ya tiene una práctica que sirve de base", e:"Tomar como base la práctica existente",
+  qs:["¿Quién recibe los reposos y a qué hora del día?","¿Cómo se verifica (seguro social o certificado de consulta externa)?","¿Quién avisa a recursos humanos del cliente y por qué canal?","¿Qué queda registrado?"]},
+ {k:"d", t:"Agendamiento y lista maestra", s:"Es el que más tema genera en la central", e:"Se prueba primero con un cliente",
+  qs:["Tope diario y franjas de una hora.","Aviso con 48 h de anticipación y confirmación el día anterior.","¿Quién carga, quién confirma y quién marca la asistencia?","¿Qué se hace con los pacientes que llegan sin aviso?"]}
+];
+
+/* Ventas y crecimiento */
+const FUN = [
+ {t:"Chequeos periódicos y admisionales", s:"Lo que más se vende hoy", tag:"Base",
+  q:"Es la puerta y el piso del negocio. Cuidarlo es cuidar el ingreso: ciclo completo de agenda, resultado y devolución a tiempo. Base normativa: Resolución MTESS 3/2022 (verificar el texto oficial antes de citar).",
+  i:"Calendario anual de chequeos compartido con RR. HH. del cliente. Una médica ya logró cerrar un año con el 100 % de chequeos y devoluciones.",
+  e:"Combos de chequeos para colegios en febrero y marzo («vuelta a clases»), con ciclo completo y fecha comprometida.",
+  m:"Porcentaje de chequeos con devolución cerrada en el año."},
+ {t:"Informe anual automático", s:"Estadísticas por cliente sin armarlas a mano", tag:"Fase 1",
+  q:"Hoy cada fin de año se arma a mano, muy básico. Si los datos se cargan día a día, el informe sale solo (enfermedades por mes, motivos de ausencia).",
+  i:"Entregarlo a los clientes actuales con una visita de presentación.",
+  e:"Usarlo como muestra en las propuestas a clientes nuevos.",
+  m:"Informes entregados y presentados."},
+ {t:"Micro-taller de prevención", s:"Treinta minutos, con certificado", tag:"Fase 1",
+  q:"Un taller corto para RR. HH. o seguridad del cliente, dictado en horas libres del equipo. Es el ladrillo que atrae el jade: abre la conversación de los servicios de abajo.",
+  i:"Taller piloto con certificado en un cliente actual.",
+  e:"Invitar a un cliente nuevo a un taller sin costo.",
+  m:"Talleres dictados y conversaciones abiertas."},
+ {t:"Evaluación de riesgo, ergonomía y nutrición", s:"Hoy se venden muy poco", tag:"Fase 2",
+  q:"Salen naturalmente del taller y del informe: si el informe muestra un problema, el servicio es la respuesta.",
+  i:"Ofrecer a quienes ya recibieron taller o informe.",
+  e:"Paquete «chequeos más evaluación de riesgo».",
+  m:"Servicios nuevos vendidos por cliente."},
+ {t:"Fidelización en el cliente", s:"Que el cliente lo sienta suyo", tag:"Fase 2",
+  q:"El objetivo es la satisfacción del cliente, no solo resolver el pedido: presencia local, visitas y cursos y charlas con certificado (plan de formación, fase 2). Una alianza con universidades o institutos queda como propuesta opcional.",
+  i:"Visita trimestral y cursos para el personal del cliente.",
+  e:"Referidos desde RR. HH. de los clientes actuales.",
+  m:"Renovaciones y referidos."}
+];
+const IDEAS = "Ideas del equipo para evaluar: redes sociales, inspecciones médicas escolares, pediatría con electrocardiograma, equipos propios (electrocardiógrafo y rayos X).";
+
+/* Hoja de ruta */
+const COLS = [
+ {t:"0 a 30 días", o:"Ordenar lo urgente y mostrar avance"},
+ {t:"31 a 90 días", o:"Probar con un cliente y publicar lo básico"},
+ {t:"3 a 12 meses", o:"Extender a todos y abrir servicios"}
+];
+const ROWS = [
+ ["Colaboradores", ["Encuentro mensual de reconocimiento y boletín","Manual de una página, padrino y visitas a clientes","Plan de formación y crecimiento para todo el personal"]],
+ ["Procesos", ["Cliente piloto: lista maestra y protocolo de urgencias","Protocolo unificado en clientes: crisis, reposos y agenda","Protocolo en todos los clientes; resultados por correo, QR y firma"]],
+ ["Clientes y ventas", ["Definir el informe anual automático","Micro-taller piloto y combos de chequeos para colegios (febrero)","Cursos y charlas con certificado a clientes; evaluación de riesgo y ergonomía"]],
+ ["Medición", ["Ritual mensual de cierre de ciclo (30 min)","Re-medición del termómetro a los 90 días","Segunda medición y ajuste del plan"]],
+ ["Objetivos 2027", ["Calendario de charlas: entregado a Redes y visible en la oficina","PPT experiencial: riesgo psicosocial y Copenhague","Exponer 2 temas en el congreso 2027 y publicar un libro"]],
+ ["Liderazgo y congreso", ["Definir los 2 temas del congreso y quiénes van al taller","Fecha del taller de liderazgo y equipo voluntario de fuentes","Taller de liderazgo para cargos altos y más antiguos"]]
+];
+const DECS = [
+ {t:"Un responsable por proceso, con suplente", s:"Nadie queda como único canal de lo que sabe."},
+ {t:"Un canal oficial que incluya a enfermería", s:"Presentado formalmente por los socios al equipo."},
+ {t:"Un cierre de ciclo mensual de 30 minutos", s:"Se revisa qué se cerró y qué no, empezando por un cliente piloto."}
+];
+
+/* Notas del presentador */
+const NOTES = [
+ ["Abrí con lo logrado, antes de hablar de problemas: cambia la forma en que se escucha lo que sigue.","La plataforma ya se mostró y se aprobó: presentala como aprobada, no como propuesta.","Gestos: el obsequio de cumpleaños (confirmá que le llega también al personal de campo) y la cena de fin de año del 11/12/2026.","Cierre de la diapositiva: «ahora veamos qué dicen las personas»."],
+ ["Respondieron 19 personas (confirmá el total de personas a quienes se envió). Termómetro del grupo, nunca por persona; es orientación y no medición exacta.","Lo más alto: claridad de rol. Lo más bajo: reconocimiento y feedback, en los dos grupos. Es lo más barato de mover.","Ojo: «Sé quién me cubre» da 4,1 en el cuestionario, pero en las entrevistas de la central casi nadie sabe quién cubre. Preguntales qué creen que explica la diferencia.","Los comentarios sobre salario o aguinaldo no se muestran aquí: los vemos aparte."],
+ ["26 entrevistas realizadas: 7 en la central y 19 en clientes. No falta ninguna.","Primero lo que funciona (bloque verde); después lo que más se repite (bloque naranja).","Sin nombres de personas ni de clientes. Los datos personales y las fricciones entre personas no se muestran.","Idea para llevarse: lo que se repite pasa por pocos nudos, no por muchas personas."],
+ ["Pedí que cada socio marque qué nodo le parece más urgente antes de abrir las propuestas.","Facturación: solo mostrar el tema; ya está reorganizada y la regularización está planificada para enero.","Los pagos de feriados o reposos y las fricciones entre personas no se muestran en pantalla.","Recorré en voz alta el camino de un paciente: ahí se ve que varios problemas son el mismo, el doble registro."],
+ ["Sin nombres de clientes: son tipos de cliente. Las etiquetas están por validar.","La carga documental mensual del cliente multinacional ya está resuelta.","Salud mental: aparece como demanda de primera respuesta (protocolo b). El servicio a clientes queda para más adelante.","Lo que se repite en todos: canal directo y tiempo disponible. Ahí hay capacitación y servicios."],
+ ["Mostrá primero «Hoy», recorré los puntos naranja y recién después pulsá «Con ciclo cerrado».","El punto del silencio es una hipótesis: presentala como pregunta, no como hecho.","Idea para llevarse: todo pedido con tres datos (quién, qué, para cuándo) y la palabra «hecho».","Marcos: sintaxis de la comunicación (codificación, canal, ruido, redundancia) y pragmática (no se puede no comunicar)."],
+ ["Ritual en vivo de tres minutos: «¿cómo empeoraríamos el servicio a propósito?».","No es para señalar culpables: se mira qué funciona como obstáculo.","Se marca lo que ya hacemos sin querer. La lista queda solo en esta pantalla, no se guarda.","Cada carta se da vuelta con un clic."],
+ ["Bloque verde: lo que ya funciona. Bloque naranja: lo que se pierde. Los pasos se marcan en vivo y la barra se llena.","Los puntos rellenos son personas: 12 de 19 en clientes no tienen un canal directo.","Los tres pasos juntos cierran el ciclo: un canal, un boletín y un «hecho» en cada pedido.","El avance de la barra es de la sesión; no se guarda."],
+ ["Reconocimiento y feedback es lo más bajo del cuestionario (3,8), y lo más barato de mover.","Los gestos ya existen: obsequio de cumpleaños y la cena de fin de año del 11/12/2026. El paso nuevo es un encuentro mensual de reconocimiento, según la necesidad y el lineamiento de cada colaborador.","Una visita por trimestre a cada cliente responde a «falta un nexo de RR. HH.».","En 90 días se repite el termómetro: ahí se ve si subió."],
+ ["Un solo formato para todos los clientes: una página, un flujograma, un responsable y fecha de revisión.","Los cuatro protocolos son partes del mismo procedimiento. Pedí a los socios su orden de prioridad entre a, b, c y d.","Los contenidos médicos los define el equipo médico. Se prueba primero con un cliente.","Mostrá el flujo «Hoy» y después «Con lista maestra»: es la misma planilla con una columna de estado."],
+ ["Plan de formación y crecimiento: cursos y charlas con certificado para todo el personal. El objetivo es formar y capacitar mejor, para que haya crecimiento laboral y sentido de pertenencia.","Temas: Nutrición, Psicología, Evaluación de riesgo, Ergonomía y Enfermería ocupacional. Después se ofrecen a clientes.","La investigación de fuentes para el libro es voluntaria y usa horas libres entre tareas (11 de 19 las tienen).","El taller de liderazgo es aparte: solo para cargos altos y más antiguos. Salud mental de clientes no se ofrece por ahora."],
+ ["Partimos de lo que se vende: chequeos periódicos y admisionales.","El taller gratuito es la puerta a evaluación de riesgo y ergonomía.","Verificar el texto oficial de la Resolución MTESS 3/2022 antes de citar plazos.","Ideas del equipo para evaluar más adelante: redes sociales, inspecciones médicas escolares, pediatría con electrocardiograma, equipos propios (electrocardiógrafo y rayos X).","La Res. MTESS 195/2026 (acoso y violencia laboral) queda fuera de la presentación; mencionala solo si preguntan."],
+ ["Las casillas de la izquierda se marcan en vivo y la barra se llena. Es progreso de la sesión; no se guarda.","Calendario con las fechas de salud del año. Febrero es campaña comercial: combos de chequeos para colegios («vuelta a clases»), hasta marzo. Octubre (Rosa en Acción) y noviembre (NoviemBRO) ya están armados. En octubre caen el Día del Médico Laboral (4 de octubre, natalicio de Ramazzini) y el Día Mundial de la Salud Mental (10 de octubre), que se suman a la charla de cáncer de mama.","Los 2 temas del congreso se definen en los primeros 30 días. La autoría del libro está por definir.","El taller de liderazgo es para cargos altos y más antiguos. La investigación de fuentes es voluntaria."],
+ ["El equipo de Redes es tercerizado y no fue entrevistado: este calendario es lo que van a recibir, junto con el documento Word de briefs.","Cada mes se puede tocar para ver tema, fechas, formatos y mensaje central.","Las charlas de prevención se venden a empresas clientes: en Redes se muestran como un servicio para empresas.","Regla de salud mental: contenido educativo; no se ofrece un servicio clínico a clientes por ahora.","El aprobador de los posteos está por definir: hoy somos dos en el grupo de WhatsApp de Redes."],
+ ["Cada casilla se marca en vivo. Es progreso de la sesión; no se guarda.","Pedí aprobar las tres decisiones al final: son las que habilitan todo lo anterior.","Cerrá volviendo al inicio: en 90 días se repite el termómetro y se compara."]
+];
+
+const SOURCES = [
+ ["Datos propios",["Entrevistas privadas: 26 entrevistas realizadas (7 en la central y 19 en clientes).","Cuestionario de clima: 19 personas, 18 afirmaciones en escala de 1 a 5 y preguntas abiertas. Tres respuestas «todo 5»: se muestra el total y el total sin ellas."]],
+ ["Libros del proyecto",["Nardone y colaboradores, La empresa triunfadora: problem solving estratégico, intento de solución, cómo empeorar, escalador.","Nardone y D'Andrea, el coloquio estratégico en la empresa: sintaxis y pragmática de la comunicación.","Milanese y Mordazzi, coaching estratégico: solución intentada redundante.","Nardone, El arte de la estratagema, y las 36 estratagemas clásicas."]],
+ ["Fuentes externas",["Organización Mundial de la Salud, Guidelines on mental health at work: capacitación de quienes dirigen, repetir al menos dos veces al año, intervenciones participativas.","Gallup, reconocimiento y rondas de líderes en hospitales (cerrar el ciclo con lo escuchado).","Caso Creditsafe: flujo unificado de incidentes (dato de empresa, no independiente).","Net Health y NAOHP (2020): adaptar protocolos a cada empleador y acceso temprano.","Paraguay: Resolución MTESS 3/2022 y Ley 5804. Verificar el texto oficial antes de citar plazos o sanciones."]],
+ ["Límites",["Los resultados de casos citados por Nardone son datos del autor, no independientes.","Con 19 personas, los promedios son orientación. Las etiquetas por tipo de cliente están por validar.","Estratagemas: se usan para vencer la resistencia al cambio, nunca para engañar a nadie."]]
+];
+
+const CAL = [
+ ["Enero","Dengue y enfermedades tropicales","18 ene · Día del Dengue","t"],
+ ["Febrero","Combos de chequeos para colegios","Vuelta a clases, hasta marzo","com"],
+ ["Marzo","Cáncer de cuello uterino","Marzo Verde","t"],
+ ["Abril","Salud global e inmunización","7 abr · Día de la Salud","t"],
+ ["Mayo","Hipertensión y tabaquismo","17 y 31 may","t"],
+ ["Junio","Donación de sangre y salud masculina","14 jun · Donante de sangre","t"],
+ ["Julio","Hepatitis y prevención de accidentes","28 jul · Hepatitis","t"],
+ ["Agosto","Lactancia y nutrición","1–7 ago · Semana de la Lactancia","t"],
+ ["Septiembre","Salud cardiovascular","Septiembre Rojo · 29 sep","t"],
+ ["Octubre","Cáncer de mama y salud mental","4 oct Médico Laboral · 10 oct Salud Mental","set"],
+ ["Noviembre","Cáncer de próstata","NoviemBRO ya armado","set"],
+ ["Diciembre","VIH/Sida y discapacidad","1 dic · Día del Sida","t"]
+];
+
+/* ===== TEMAS (formato: aciertos, fallas, pasos marcables) ===== */
+const THEMES = [
+ {okT:"Lo que funciona", faT:"Lo que se pierde",
+  ok:[{k:"ring",v:4.2,l:"Saben a quién preguntar",s:"Cuestionario"},{k:"ring",v:4.2,l:"Las instrucciones son claras",s:"Cuestionario"}],
+  fa:[{k:"cnt",n:5,t:7,l:"Se enteran de los cambios por terceros",s:"Entrevistas, central"},{k:"cnt",n:12,t:19,l:"Les falta un canal directo",s:"Conversaciones en clientes"}],
+  steps:["Un canal oficial y una persona de contacto","Boletín mensual de una página","Quién, qué y para cuándo, con un «hecho»"]},
+ {okT:"Lo que suma", faT:"Lo que falta",
+  ok:[{k:"ring",v:4.3,l:"Buen trato y respeto",s:"Cuestionario"},{k:"ring",v:4.2,l:"Me siento parte del equipo",s:"Cuestionario"}],
+  okFoot:["Obsequio de cumpleaños","Cena de fin de año · 11/12/2026"],
+  fa:[{k:"big",x:"3,8",u:"/5",l:"Reconocimiento y feedback: lo más bajo",s:"Cuestionario"},{k:"cnt",n:4,t:19,l:"Falta un nexo de RR. HH. y visitas",s:"Conversaciones en clientes"}],
+  steps:["Encuentro mensual, según cada colaborador","Una visita por trimestre a cada cliente","Volver a medir a los 90 días"]},
+ {okT:"Lo que ayuda", faT:"Lo que falta",
+  ok:[{k:"cnt",n:9,t:19,l:"Piden capacitación",s:"Conversaciones en clientes",ok:1},{k:"cnt",n:11,t:19,l:"Tienen horas libres entre tareas",s:"Conversaciones en clientes",ok:1}],
+  okFoot:TALLERES,
+  fa:[{k:"cnt",n:8,t:19,l:"Funciones sin manual",s:"Conversaciones en clientes"},{k:"cnt",n:3,t:7,l:"Sin guía de ingreso ni traspaso",s:"Entrevistas, central"}],
+  steps:["Plan de formación para todo el personal, con certificado","Investigar fuentes del libro: voluntario, en horas libres","Cursos y charlas con certificado para clientes"]}
+];
+
+/* Entrevistas privadas */
+const ENTR_OK = ["Buen trato y convivencia","Autonomía médica en los clientes","Registro ordenado de atenciones","Administración y laboratorio reordenándose"];
+const ENTR_FA = [["Una persona como único canal","central",6,7],["Pedidos y cambios sin cierre","central",5,7],["Falta un canal directo","clientes",12,19],["Equipamiento y uniforme","clientes",9,19],["Funciones sin manual","clientes",8,19]];
+
+/* Objetivos 2027 */
+const OBJ = [
+ {t:"Congreso 2027: 2 temas y un libro",s:"Los temas se definen en 30 días"},
+ {t:"PPT experiencial",s:"Riesgo psicosocial y cuestionario de Copenhague"},
+ {t:"Taller de liderazgo",s:"Cargos altos y más antiguos"},
+ {t:"Fuentes para el libro",s:"Equipo voluntario, en horas libres"},
+ {t:"Calendario de charlas",s:"Visible en la oficina"}
+];
+
+/* ===== CALENDARIO PARA REDES ===== */
+const REDES = [
+ {m:"Enero",ab:"Ene",tema:"Dengue y enfermedades tropicales",fechas:"18 ene: Día Nacional de Lucha contra el Dengue (Paraguay) · 30 ene: Enfermedades Tropicales Desatendidas",fmt:"Carrusel, vivo con un médico, reel corto",msg:"Cuidarse también es cuidar el entorno, en la casa y en el trabajo.",ex:"Plan Cuidate: nutrición, psicología y chequeos con certificado médico para niños"},
+ {m:"Febrero",ab:"Feb",tema:"Combos de chequeos para colegios («vuelta a clases»)",fechas:"4 feb: Día Mundial contra el Cáncer · 15 feb: Cáncer Infantil",fmt:"Carrusel de qué incluye el chequeo, vivo con un médico",msg:"Empezar el año escolar con la salud al día.",ex:"Campaña comercial para colegios, hasta marzo"},
+ {m:"Marzo",ab:"Mar",tema:"Cáncer de cuello uterino (Marzo Verde)",fechas:"4 mar: Obesidad · 2.º jueves: Día del Riñón · 24 mar: Tuberculosis",fmt:"Vivo con un profesional, carrusel de mitos y verdades",msg:"Prevenir a tiempo: el control periódico cuida.",ex:"Último mes de combos para colegios"},
+ {m:"Abril",ab:"Abr",tema:"Salud global e inmunización",fechas:"7 abr: Día Mundial de la Salud · 24–30 abr: Semana de la Inmunización",fmt:"Carrusel «qué vacunas revisar» (validado por el equipo médico), reel",msg:"Estar al día con las vacunas también es salud en el trabajo.",ex:""},
+ {m:"Mayo",ab:"May",tema:"Hipertensión y tabaquismo",fechas:"5 may: Higiene de Manos · 17 may: Hipertensión · 31 may: Día Mundial Sin Tabaco",fmt:"Vivo «controlá tu presión», reel de 30 segundos",msg:"Un control a tiempo ayuda a prevenir complicaciones.",ex:""},
+ {m:"Junio",ab:"Jun",tema:"Donación de sangre y salud masculina",fechas:"14 jun: Día Mundial del Donante de Sangre · 21 jun: ELA",fmt:"Carrusel, vivo con un profesional",msg:"Cuidar la salud masculina empieza con un chequeo. Donar sangre ayuda a otros.",ex:""},
+ {m:"Julio",ab:"Jul",tema:"Hepatitis y prevención de accidentes",fechas:"25 jul: Prevención de Ahogamientos · 28 jul: Día Mundial contra la Hepatitis",fmt:"Carrusel, reel, vivo",msg:"Prevenir es más simple que tratar.",ex:""},
+ {m:"Agosto",ab:"Ago",tema:"Lactancia materna y nutrición",fechas:"1–7 ago: Semana Mundial de la Lactancia · 31 ago: Obstetricia y la Embarazada",fmt:"Vivo con nutricionista, carrusel",msg:"Alimentar bien, desde el comienzo.",ex:""},
+ {m:"Septiembre",ab:"Sep",tema:"Salud cardiovascular (Septiembre Rojo)",fechas:"29 sep: Día Mundial del Corazón · 17 sep: Seguridad del Paciente · 21 sep: Alzhéimer",fmt:"Vivo con un médico, carrusel, reel",msg:"Cuidar el corazón es cuidar la jornada de trabajo.",ex:"10 sep (Prevención del Suicidio): tema sensible, solo con revisión de Psicología"},
+ {m:"Octubre",ab:"Oct",tema:"Cáncer de mama (Octubre Rosa) y salud mental",fechas:"4 oct: Día del Médico Laboral · 10 oct: Día Mundial de la Salud Mental · 19 oct: Cáncer de Mama · 29 oct: Ictus",fmt:"Rosa en Acción, vivo de salud mental, saludo a los médicos laborales",msg:"Prevenir y hablar de salud mental también es cuidar el trabajo.",ex:"Rosa en Acción (ya armada)"},
+ {m:"Noviembre",ab:"Nov",tema:"Cáncer de próstata (Noviembre Azul)",fechas:"14 nov: Diabetes · 17 nov: Prematuro y Cáncer Cervicouterino · 18–24 nov: Antimicrobianos",fmt:"NoviemBRO, vivo con un médico, carrusel de mitos",msg:"La salud masculina se cuida con control, no con silencio.",ex:"NoviemBRO (ya armado)"},
+ {m:"Diciembre",ab:"Dic",tema:"VIH/Sida y discapacidad",fechas:"1 dic: Día Mundial del Sida · 3 dic: Personas con Discapacidad · 12 dic: Cobertura Sanitaria Universal",fmt:"Carrusel, vivo, balance del año",msg:"Información y respeto: la salud es para todos.",ex:"11/12: cena de fin de año"}
+];
+/* carriles: [etiqueta, color, [[desde, hasta, texto]...]] (meses 0 a 11) */
+const LANES = [
+ ["Charlas a clientes","b",[[0,0,"Dengue"],[1,1,"Colegios"],[2,2,"Cuello uterino"],[3,3,"Inmunización"],[4,4,"Hipertensión"],[5,5,"Sangre y salud masculina"],[6,6,"Hepatitis"],[7,7,"Lactancia"],[8,8,"Corazón"],[9,9,"Mama y salud mental"],[10,10,"Próstata"],[11,11,"VIH/Sida"]]],
+ ["Campañas","c",[[0,0,"Plan Cuidate"],[1,2,"Combos de chequeos para colegios"],[9,9,"Rosa en Acción"],[10,10,"NoviemBRO"]]],
+ ["Vivos","v",[[0,11,"Un vivo por semana, con un profesional distinto cada vez"]]],
+ ["Convenios y laboratorio","n",[[0,11,"Un posteo por mes: cómo acceder a un convenio y un procedimiento del laboratorio (sin montos)"]]],
+ ["Cultura de la empresa","g",[[0,8,"Obsequio de cumpleaños, todo el año"],[9,9,"4 oct Médico Laboral"],[10,10,"Cumpleaños"],[11,11,"Cena 11/12"]]]
+];
+
+/* ===== UTILIDADES ===== */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const NS = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const stTag = a => `<span class="strat"><b>Estratagema ${a[0]}</b>: ${a[1]} (${a[2]})</span>`;
+const say = t => { const s=$("#sr"); s.textContent=""; setTimeout(()=>s.textContent=t,30); };
+
+/* tooltip */
+const tip = $("#tip");
+function tipShow(el){
+  const t = el.getAttribute("data-tip"); if(!t) return;
+  tip.textContent = t; tip.style.opacity = 1;
+  const r = el.getBoundingClientRect();
+  let x = r.left + r.width/2 - tip.offsetWidth/2, y = r.top - tip.offsetHeight - 8;
+  if(y<4) y = r.bottom + 8;
+  x = Math.max(6, Math.min(innerWidth - tip.offsetWidth - 6, x));
+  tip.style.left = x+"px"; tip.style.top = y+"px";
+}
+function tipHide(){ tip.style.opacity = 0; }
+document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-tip]"); if(t) tipShow(t);});
+document.addEventListener("mouseout",e=>{if(e.target.closest("[data-tip]")) tipHide();});
+document.addEventListener("focusin",e=>{const t=e.target.closest("[data-tip]"); if(t) tipShow(t);});
+document.addEventListener("focusout",tipHide);
+
+function svgEl(tag,attrs={},parent){
+  const e = document.createElementNS(NS,tag);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function onAct(el,fn){
+  el.addEventListener("click",fn);
+  el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); e.stopPropagation(); fn(e);} });
+}
+
+/* ===== S1 LOGROS ===== */
+const ICO = {
+ coin:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#163C6E" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5v9M12.3 7.6c-.6-.8-1.5-1.1-2.4-1.1-1.3 0-2.2.7-2.2 1.7 0 2.3 4.7 1.2 4.7 3.5 0 1-1 1.7-2.4 1.7-1 0-2-.4-2.6-1.2"/></svg>',
+ doc:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#163C6E" stroke-width="1.8" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/></svg>',
+ sun:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#587410" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.4 4.4l1.8 1.8M13.8 13.8l1.8 1.8M4.4 15.6l1.8-1.8M13.8 6.2l1.8-1.8"/></svg>',
+ gift:'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#587410" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="1"/><path d="M2.5 5.5h15V8h-15zM10 5.5V17M10 5.5C8.5 2.5 5.5 3 6 5.5M10 5.5c1.5-3 4.5-2.5 4 0"/></svg>'
+};
+function drawLogros(){
+  $("#logros").innerHTML = LOGROS.map(l=>`<div class="lg ${l.g?"g":""}"><div class="lgi">${ICO[l.ic]}</div><h3>${l.t}</h3>
+   ${l.p?`<p>${l.p}</p>`:""}
+   ${l.nums?`<div class="lgn">${l.nums.map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}</div>`:""}
+   ${l.chips?`<div class="lgc">${l.chips.map(c=>`<span>${c}</span>`).join("")}</div>`:""}</div>`).join("");
+}
+drawLogros();
+
+/* ===== S2 TERMÓMETRO ===== */
+let selDim = 6;
+function drawDot(){
+  const W=610, rowH=52, top=6, x0=232, x1=592, H = top+rowH*DIMS.length+34;
+  const X = v => x0 + (v-3)/2*(x1-x0);
+  const svg = svgEl("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,class:"dotplot",role:"group","aria-label":"Promedios por dimensión"});
+  [3,3.5,4,4.5,5].forEach(v=>{
+    svgEl("line",{x1:X(v),x2:X(v),y1:top,y2:top+rowH*DIMS.length,stroke:"#E1E9F4","stroke-width":1.5},svg);
+    const t=svgEl("text",{x:X(v),y:top+rowH*DIMS.length+22,"text-anchor":"middle","font-size":13.5,fill:"#4F607A"},svg); t.textContent=F(v);
+  });
+  DIMS.forEach((d,i)=>{
+    const y = top+i*rowH, cy=y+rowH/2;
+    const g = svgEl("g",{class:"row"+(i===selDim?" sel":""),tabindex:0,role:"button","aria-label":`${d.n}: ${F(d.a)} con 19 personas, ${F(d.b)} sin las tres respuestas todo 5`,"data-tip":`${d.n}: ${F(d.a)} (19 personas) · ${F(d.b)} (16 sin «todo 5»)`},svg);
+    svgEl("rect",{class:"band",x:0,y:y+2,width:W,height:rowH-4,rx:6,fill:"transparent"},g);
+    const lb = svgEl("text",{x:216,y:cy+5,"text-anchor":"end","font-size":15.5,"font-weight":i===selDim?700:600,fill:"#0E2340"},g); lb.textContent=d.n;
+    svgEl("line",{x1:X(d.b),x2:X(d.a),y1:cy,y2:cy,stroke:"#A9C1E3","stroke-width":3.5},g);
+    svgEl("circle",{cx:X(d.b),cy,r:7,fill:"#fff",stroke:"#205599","stroke-width":2.5},g);
+    svgEl("circle",{cx:X(d.a),cy,r:9.5,fill:"#205599"},g);
+    const v = svgEl("text",{x:X(d.a)+17,y:cy+5.5,"font-size":17,"font-weight":700,fill:"#0E2340"},g); v.textContent=F(d.a);
+    if(i===DIMS.length-1){ const m=svgEl("text",{x:X(d.a)+54,y:cy+5,"font-size":14,"font-weight":700,fill:"#A8431A"},g); m.textContent="lo más bajo"; }
+    if(i===0){ const m=svgEl("text",{x:X(d.b)-16,y:cy+5,"text-anchor":"end","font-size":14,"font-weight":700,fill:"#587410"},g); m.textContent="lo más alto"; }
+    onAct(g,()=>{selDim=i; drawDot(); drawDim(); say(d.n);});
+  });
+  const host=$("#dot"); host.innerHTML=""; host.appendChild(svg);
+}
+function drawDim(){
+  const d = DIMS[selDim];
+  const rows = d.i.map(id=>{const it=ITEMS[id-1]; const p=v=>Math.max(0,Math.min(100,(v-3)/2*100));
+    return `<div class="item"><span>${it[1]}</span><div class="track" data-tip="${F2(it[2])} con 19 · ${F2(it[3])} sin «todo 5»"><i class="d h" style="left:${p(it[3])}%"></i><i class="d" style="left:${p(it[2])}%"></i></div><span class="v">${F(it[2])}</span></div>`}).join("");
+  $("#dimpanel").innerHTML = `<h3>${d.n}</h3><p style="font-size:15.5px">${d.txt}</p><div class="items">${rows}</div>`;
+}
+function drawStats(){
+  $("#stats").innerHTML = `
+   <div class="stat"><b style="color:var(--green-d)">4,3</b><span>Satisfacción general frente a otros empleos</span></div>
+   <div class="stat"><b style="color:var(--noise-d)">3,9</b><span>Comodidad para plantear inquietudes a la gerencia. 6 de 19 personas en 3 o menos</span></div>
+   <div class="stat" style="grid-column:1/-1"><span style="margin:0 0 2px;color:var(--ink);font-weight:600">Motivación principal (respuesta múltiple)</span><div class="chips">${MOTIV.map(m=>`<span class="chip">${m[0]} <b>${m[1]}</b></span>`).join("")}</div></div>
+`;
+}
+drawDot(); drawDim(); drawStats();
+
+/* ===== S3 MAPA CENTRAL ===== */
+let selT = "T1";
+const dotsHtml = n => `<div class="dots" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}<em>${n}/7</em></div>`;
+const heat = n => n>=6?"h6":n===5?"h5":n===4?"h4":"h3";
+const arrowSvg = '<svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 9h18M15 3l6 6-6 6" fill="none" stroke="#205599" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function nodeBtn(id,label){
+  const t=T[id];
+  return `<button class="node ${t.opp?"opp":heat(t.n)} ${id===selT?"sel":""}" data-t="${id}" aria-pressed="${id===selT}" data-tip="${t.n} de 7 entrevistas de la central">
+   <span class="st">${label||t.nm}</span>${label?`<span class="th">${t.nm}</span>`:`<span class="th"></span>`}${dotsHtml(t.n)}</button>`;
+}
+function drawMap(){
+  $("#flow").innerHTML = FLOW.map((f,i)=>nodeBtn(f[1],f[0])+(i<FLOW.length-1?`<div class="arrow">${arrowSvg}</div>`:"")).join("");
+  $("#band").innerHTML = BAND.map(id=>nodeBtn(id)).join("");
+  $$("#s3 .node").forEach(b=>onAct(b,()=>{selT=b.dataset.t; drawMap(); drawTPanel(); say(T[selT].nm);}));
+}
+function drawTPanel(){
+  const t=T[selT];
+  $("#s3panel").style.borderTopColor = t.opp?"var(--green)":"var(--blue)";
+  $("#s3panel").innerHTML = `
+   <div class="ph"><h3>${t.nm}</h3><span class="badge ${t.opp?"ok":""}">${t.opp?"Oportunidad · ":""}${t.n} de 7 entrevistas</span></div>
+   <div class="cols3"><div><span class="k">Qué surgió</span><p>${t.q}</p></div>
+   <div><span class="k">Propuesta simple</span><p>${t.s}</p></div>
+   <div><span class="k">Primer objetivo alcanzable</span><p>${t.o}</p>${stTag(t.st)}${t.st2?"<br>"+stTag(t.st2):""}</div></div>`;
+}
+drawMap(); drawTPanel();
+
+/* ===== S4 MAPA DE CLIENTES ===== */
+let sel4 = {type:"sig", id:"P7"};
+const CLILAB = {c1:["Plantas","de bebidas"],c2:["Multinacional","con red de sucursales"],c3:["Cliente con","dos unidades"],c4:["Unos 300 con sedes","en el interior"],c5:["Oficinas en Asunción","y Concepción"],c6:["Aceite de soja","con acopios"]};
+function drawHub(){
+  const W=560,H=540,cx=280,cy=258,R=186;
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,class:"hub",role:"group","aria-label":"Tipos de cliente"});
+  const pos = CLI.map((c,i)=>{const a=(-90+i*60)*Math.PI/180; return [cx+R*Math.cos(a), cy+R*Math.sin(a)];});
+  pos.forEach(p=>svgEl("line",{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:"#A9C1E3","stroke-width":2.5},svg));
+  svgEl("circle",{cx,cy,r:72,fill:"#205599"},svg);
+  ["Gente Saludable","central"].forEach((s,i)=>{const t=svgEl("text",{x:cx,y:cy+(i?22:-2),"text-anchor":"middle","font-size":i?15:16,"font-weight":700,fill:"#fff"},svg); t.textContent=s;});
+  CLI.forEach((c,i)=>{
+    const [x,y]=pos[i], w=156,h=58;
+    const g=svgEl("g",{class:"sat"+(sel4.type==="cli"&&sel4.id===c.id?" sel":""),tabindex:0,role:"button","aria-label":c.t,"data-tip":c.t},svg);
+    svgEl("rect",{x:x-w/2,y:y-h/2,width:w,height:h,rx:10,fill:"#E8EFF9",stroke:"#205599","stroke-width":1.5},g);
+    CLILAB[c.id].forEach((s,k)=>{const t=svgEl("text",{x,y:y-3+k*19,"text-anchor":"middle","font-size":14.5,"font-weight":k?500:700,fill:"#0E2340"},g); t.textContent=s;});
+    onAct(g,()=>{sel4={type:"cli",id:c.id}; drawHub(); drawSigs(); draw4Panel(); say(c.t);});
+  });
+  const n=svgEl("text",{x:cx,y:H-6,"text-anchor":"middle","font-size":13.5,fill:"#4F607A"},svg); n.textContent="Tipos de cliente, sin nombres. Las etiquetas están por validar.";
+  const h=$("#hub"); h.innerHTML=""; h.appendChild(svg);
+}
+function drawSigs(){
+  $("#sigs").innerHTML = SIG.map(s=>`<button class="sig ${sel4.type==="sig"&&sel4.id===s.k?"sel":""}" data-k="${s.k}" aria-pressed="${sel4.type==="sig"&&sel4.id===s.k}" data-tip="${s.n} de 19 conversaciones"><span>${s.nm}</span><span class="bar"><i style="width:${s.n/12*100}%"></i></span><b>${s.n}</b></button>`).join("");
+  $$("#sigs .sig").forEach(b=>onAct(b,()=>{sel4={type:"sig",id:b.dataset.k}; drawHub(); drawSigs(); draw4Panel(); say($(".sig.sel span").textContent);}));
+}
+function draw4Panel(){
+  const p=$("#s4panel");
+  if(sel4.type==="sig"){
+    const s=SIG.find(x=>x.k===sel4.id);
+    p.innerHTML = `<h3>${s.nm}</h3><span class="badge">${s.n} de 19 conversaciones</span><span class="k" style="margin-top:8px">Qué dicen</span><p>${s.q}</p><span class="k">Propuesta</span><p>${s.s}</p>${s.o?`<p style="margin-top:4px"><span class="badge ok">Oportunidad</span> ${s.o}</p>`:""}`;
+  } else {
+    const c=CLI.find(x=>x.id===sel4.id);
+    p.innerHTML = `<h3>${c.t}</h3><span class="badge hyp">Tipo de cliente · por validar</span><span class="k" style="margin-top:8px">Lo propio de este cliente</span><p>${c.p}</p><span class="k">Lo que comparte con los demás</span><p>Canal directo con Gente Saludable, tiempo disponible, capacitación y cobertura de ausencias. Tocar una barra de arriba para ver cada tema.</p>`;
+  }
+}
+drawHub(); drawSigs(); draw4Panel();
+
+/* ===== S5 INTERFERENCIAS ===== */
+let ciclo=false, amp=1, selN="N2", s5svg, s5wave=[], s5arc, s5arcLab, s5Marks={};
+const BOX=[["Emisor","quien pide"],["Codificación","cómo se dice"],["Canal","por dónde va"],["Decodificación","cómo se entiende"],["Receptor","quien hace"]];
+const BX=[10,262,514,766,1018], BW=130, BY=66, BH=64, WY=BY+BH/2;
+function waveD(x1,x2,a,seed){
+  let pts=[]; const step=3;
+  for(let x=x1;x<=x2;x+=step){
+    const u=(x-x1)/(x2-x1);
+    const env=Math.sin(Math.PI*u);
+    const spike=((Math.sin((x+seed)*0.9)*Math.sin((x+seed)*0.37))>0.55?1:0)*(((x*7+seed)%5)-2)*3.2;
+    const y=WY + a*env*(11*Math.sin((x+seed)*0.52)+7*Math.sin((x+seed)*1.31)+spike);
+    pts.push(`${x===x1?"M":"L"}${x.toFixed(1)} ${y.toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+function buildS5(){
+  const W=1168,H=292;
+  s5svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,width:W,height:H,class:"s5-svg",role:"group","aria-label":"Esquema de comunicación con puntos de ruido"});
+  const defs=svgEl("defs",{},s5svg);
+  const m=svgEl("marker",{id:"ah",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);
+  svgEl("path",{d:"M1 1L9 5L1 9z",fill:"#205599"},m);
+  const m2=svgEl("marker",{id:"ahg",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);
+  svgEl("path",{d:"M1 1L9 5L1 9z",fill:"#587410"},m2);
+  const m3=svgEl("marker",{id:"ahm",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);
+  svgEl("path",{d:"M1 1L9 5L1 9z",fill:"#7B8AA3"},m3);
+  // waves
+  s5wave=[];
+  for(let i=0;i<4;i++){ s5wave.push(svgEl("path",{fill:"none",stroke:"#205599","stroke-width":3,"stroke-linejoin":"round","marker-end":"url(#ah)"},s5svg)); }
+  // boxes
+  BOX.forEach((b,i)=>{
+    svgEl("rect",{x:BX[i],y:BY,width:BW,height:BH,rx:8,fill:"#fff",stroke:"#205599","stroke-width":2},s5svg);
+    const t=svgEl("text",{x:BX[i]+BW/2,y:BY+28,"text-anchor":"middle","font-size":16.5,"font-weight":700,fill:"#0E2340"},s5svg); t.textContent=b[0];
+    const t2=svgEl("text",{x:BX[i]+BW/2,y:BY+48,"text-anchor":"middle","font-size":13.5,fill:"#4F607A"},s5svg); t2.textContent=b[1];
+  });
+  // feedback arc
+  s5arc=svgEl("path",{d:`M${BX[4]+BW/2} ${BY+BH+4} C${BX[4]+BW/2} 258 ${BX[0]+BW/2} 258 ${BX[0]+BW/2} ${BY+BH+6}`,fill:"none","stroke-width":3},s5svg);
+  s5arcLab=svgEl("text",{x:BX[2]+BW/2,y:262,"text-anchor":"middle","font-size":14.5,"font-weight":600},s5svg);
+  // markers
+  const MX={N2:BX[1]+BW/2,N1:BX[2]+BW/2-84,N5:BX[2]+BW/2,N6:BX[2]+BW/2+84,N3:BX[3]+BW/2,N4:BX[2]+BW/2};
+  NOISE.forEach(n=>{
+    const x=MX[n.id], y=n.id==="N4"?228:34;
+    const g=svgEl("g",{class:"mk",tabindex:0,role:"button","aria-label":n.nm,"data-tip":n.nm,"data-n":n.id},s5svg);
+    if(n.id!=="N4") svgEl("line",{x1:x,x2:x,y1:y+16,y2:n.id==="N2"||n.id==="N3"?BY:(n.id==="N5"?BY:BY),stroke:"#D9622B","stroke-width":1.5,"stroke-dasharray":"3 3",class:"stem"},g);
+    svgEl("circle",{class:"r",cx:x,cy:y,r:17,fill:"#A8431A",stroke:"#fff","stroke-width":2},g);
+    const t=svgEl("text",{class:"lbl",x,y:y+5,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"#fff"},g); t.textContent=n.id;
+    s5Marks[n.id]=g;
+    onAct(g,()=>{selN=n.id; drawS5Marks(); drawS5Panel(); say(n.nm);});
+  });
+  const h=$("#s5svg"); h.innerHTML=""; h.appendChild(s5svg);
+}
+function drawWaves(){
+  for(let i=0;i<4;i++){ s5wave[i].setAttribute("d",waveD(BX[i]+BW+6,BX[i+1]-8,amp,i*37)); }
+}
+function drawS5Marks(){
+  NOISE.forEach(n=>{
+    const g=s5Marks[n.id];
+    g.classList.toggle("sel",n.id===selN);
+    $("circle.r",g).setAttribute("fill",ciclo?"#587410":"#A8431A");
+    $("text.lbl",g).textContent = ciclo?"✓":n.id;
+    const st=$(".stem",g); if(st) st.setAttribute("stroke",ciclo?"#587410":"#D9622B");
+  });
+  s5arc.setAttribute("stroke",ciclo?"#587410":"#7B8AA3");
+  s5arc.setAttribute("stroke-dasharray",ciclo?"0":"7 6");
+  s5arc.setAttribute("marker-end",ciclo?"url(#ahg)":"url(#ahm)");
+  s5arcLab.setAttribute("fill",ciclo?"#587410":"#4F607A");
+  s5arcLab.textContent = ciclo?"Vuelve la confirmación: «hecho»":"Hoy casi nunca vuelve el «hecho»";
+  // el marcador N4 se ubica sobre el arco; moverlo debajo del texto no hace falta
+}
+function drawS5Panel(){
+  const n=NOISE.find(x=>x.id===selN);
+  $("#s5panelwrap").classList.toggle("cl",ciclo);
+  $("#s5panel").innerHTML = `
+   <div class="ph"><h3>${n.id}. ${n.nm}</h3><span class="badge ${n.hyp?"hyp":""}">${n.ev}</span></div>
+   <div class="cols3" style="grid-template-columns:1fr 1fr 1fr"><div><span class="k">Qué pasa</span><p>${n.q}</p></div>
+   <div><span class="k">Efecto y marco</span><p>${n.e}</p><p style="color:var(--mute);font-size:14px;margin-top:5px">${n.ax}</p></div>
+   <div><span class="k" style="color:${ciclo?"var(--green-d)":"var(--blue-d)"}">Cómo se cierra</span><p ${ciclo?'style="font-weight:600"':""}>${n.c}</p></div></div>`;
+}
+function setMode(c){
+  if(ciclo===c) return; ciclo=c;
+  $("#mHoy").setAttribute("aria-pressed",!c); $("#mCiclo").setAttribute("aria-pressed",c);
+  $("#s5hint").textContent = c?"Cada punto se cierra con un responsable, un plazo y un «hecho» que vuelve.":"Un clic en cada punto naranja muestra qué pasa y cómo se cierra.";
+  drawS5Marks(); drawS5Panel();
+  const target=c?0:1, start=amp;
+  if(reduce){ amp=target; drawWaves(); return; }
+  const t0=performance.now(), dur=900;
+  (function f(t){ const k=Math.min(1,(t-t0)/dur); const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; amp=start+(target-start)*e; drawWaves(); if(k<1) requestAnimationFrame(f); })(t0);
+  say(c?"Vista con ciclo cerrado":"Vista de hoy");
+}
+buildS5(); drawWaves(); drawS5Marks(); drawS5Panel();
+$("#mHoy").onclick=()=>setMode(false); $("#mCiclo").onclick=()=>setMode(true);
+
+/* ===== S6 CARTAS + EJERCICIO ===== */
+$("#cards").innerHTML = CARDS.map((c,i)=>`
+ <button class="card" aria-pressed="false" data-i="${i}" aria-label="${c.t}. Un clic para dar vuelta la carta">
+  <div class="in">
+   <div class="f"><h3>${c.t}</h3><span class="k">Lo que se intenta hoy</span><p>${c.f}</p><span class="k oh">Cómo empeorarlo a propósito</span><p>${c.o}</p><span class="tip">Clic para dar vuelta</span></div>
+   <div class="b"><h3>${c.t}</h3><span class="k">Por qué lo sostiene</span><p>${c.b}</p><span class="k">Un paso distinto</span><p>${c.d}</p></div>
+  </div></button>`).join("");
+$$("#cards .card").forEach(b=>onAct(b,()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");}));
+let ex=[];
+function drawEx(){
+  $("#exlist").innerHTML = ex.map((e,i)=>`<li class="${e.done?"done":""}"><label><input type="checkbox" data-i="${i}" ${e.done?"checked":""}> <span>${e.t}</span></label><button data-d="${i}" aria-label="Quitar">×</button></li>`).join("");
+  const d=ex.filter(e=>e.done).length;
+  $("#excount").textContent = ex.length?`${ex.length} ideas anotadas. ${d} ya las hacemos sin querer.`:"Todavía no hay ideas. Escribir una o tocar un ejemplo.";
+  $$("#exlist input").forEach(c=>c.onchange=()=>{ex[+c.dataset.i].done=c.checked; drawEx();});
+  $$("#exlist button").forEach(b=>b.onclick=()=>{ex.splice(+b.dataset.d,1); drawEx();});
+}
+function addEx(t){ t=(t||"").trim(); if(!t) return; ex.push({t,done:false}); drawEx(); }
+$("#sug").innerHTML += SUG.map((s,i)=>`<button data-s="${i}">${s}</button>`).join("");
+$$("#sug button").forEach(b=>b.onclick=()=>addEx(SUG[+b.dataset.s]));
+$("#exadd").onclick=()=>{addEx($("#exin").value); $("#exin").value=""; $("#exin").focus();};
+$("#exin").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.stopPropagation(); $("#exadd").click(); } else e.stopPropagation(); });
+$("#exclr").onclick=()=>{ex=[]; drawEx();};
+drawEx();
+
+/* ===== S8 PROCESOS ===== */
+let mode8="hoy", selP=0;
+const chev8='<div style="flex:none;width:20px;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l7 6-7 6" fill="none" stroke="#205599" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+function drawM(){
+  const L=FLOWS[mode8], hoy=mode8==="hoy";
+  $("#mflow").className="mflow "+mode8;
+  $("#mflow").innerHTML = `<div class="hd"><b>Recorrido de un chequeo, de la agenda a la factura</b><div class="seg" role="group" aria-label="Ver el flujo"><button id="m8h" aria-pressed="${hoy}">Hoy</button><button id="m8c" aria-pressed="${!hoy}">Con lista maestra</button></div></div>
+   <div class="lane">${L.map((s,i)=>`<div class="st8" style="${hoy&&i===2?"border:2px dashed var(--noise);background:var(--noise-l)":""}${!hoy?"background:var(--green-l);border-color:#CFE08B":""}"><b>${s[0]}</b><span>${s[1]}</span></div>`+(i<L.length-1?chev8:"")).join("")}</div>
+   <p style="margin:12px 0 0;font-size:15.5px;line-height:1.38;color:${hoy?"var(--noise-d)":"var(--green-d)"};font-weight:600">${hoy?"Dos listas que no se comparan. Lo que falta se corrige a mano y llega mal a la facturación.":"Una sola lista, con una columna de estado. Cada paso lo marca quien lo hace. Si pasan X días sin avanzar, aviso al responsable (plazo por definir)."}</p>
+   <p class="note-small" style="margin:6px 0 0">${hoy?"Evidencia: 4 de 7 entrevistas de la central.":"Es la misma planilla que ya se usa, con una columna más: no hace falta un sistema nuevo."}</p>`;
+  $("#m8h").onclick=()=>{mode8="hoy"; drawM();}; $("#m8c").onclick=()=>{mode8="ciclo"; drawM();};
+}
+function drawProtos(){
+  $("#protos").innerHTML = PROTO.map((p,i)=>`<button class="proto ${i===selP?"sel":""}" data-i="${i}" aria-pressed="${i===selP}"><b>${p.k}. ${p.t}</b><span>${p.s}</span><em>${p.e}</em></button>`).join("");
+  $$("#protos .proto").forEach(b=>onAct(b,()=>{selP=+b.dataset.i; drawProtos(); drawP8(); say(PROTO[selP].t);}));
+}
+function drawP8(){
+  const p=PROTO[selP];
+  $("#s8panel").innerHTML = `<h3>${p.k}. ${p.t}</h3><span class="badge">${p.e}</span><span class="k" style="margin-top:8px">La página tiene que responder</span><ul>${p.qs.map(q=>`<li>${q}</li>`).join("")}</ul><p class="note-small" style="margin-top:8px">Formato único: una página, un flujograma, un responsable y fecha de revisión. El contenido clínico lo define el equipo médico.</p>`;
+}
+drawM(); drawProtos(); drawP8();
+
+/* ===== S9 EMBUDO ===== */
+let selF=0;
+function drawFun(){
+  $("#fun").innerHTML = FUN.map((f,i)=>`<button class="fs ${i===selF?"sel":""}" style="width:${100-i*7}%;margin-left:${i*3.5}%" data-i="${i}" aria-pressed="${i===selF}"><b>${f.t}</b><span>${f.s}</span><span class="badge tag">${f.tag}</span></button>`).join("");
+  $$("#fun .fs").forEach(b=>onAct(b,()=>{selF=+b.dataset.i; drawFun(); drawS9(); say(FUN[selF].t);}));
+}
+function drawS9(){
+  const f=FUN[selF], p=$("#s9panel");
+  p.innerHTML = `<h3>${f.t}</h3><span class="badge ${f.tag==="Base"?"ok":""}">${f.tag}</span>
+   <span class="k" style="margin-top:8px">Qué es y por qué</span><p>${f.q}</p>
+   <div class="two"><div><b>Crecimiento interno (clientes actuales)</b><p>${f.i}</p></div><div><b>Crecimiento externo (clientes nuevos)</b><p>${f.e}</p></div></div>
+   <span class="k">Se mide</span><p>${f.m}</p>`;
+}
+drawFun(); drawS9();
+
+/* ===== S10 HOJA DE RUTA ===== */
+const done={}; let decs=[false,false,false];
+function drawOvr(){
+  let n=0,t=0; ROWS.forEach((r,ri)=>r[1].forEach((c,ci)=>{if(!c) return; t++; if(done[ri+"-"+ci]) n++;}));
+  $("#ovr").innerHTML=`<span class="ov-l">Avance de la hoja de ruta</span><div class="t-track"><div class="t-fill" style="width:${n/t*100}%"></div></div><b class="ov-p">${n} de ${t}</b>`;
+}
+function drawRM(){
+  drawOvr();
+  const cnt=[0,0,0], tot=[0,0,0];
+  ROWS.forEach((r,ri)=>r[1].forEach((c,ci)=>{if(!c) return; tot[ci]++; if(done[ri+"-"+ci]) cnt[ci]++;}));
+  $("#rm").innerHTML = `<table role="presentation"><colgroup><col style="width:134px"><col><col><col></colgroup>
+   <thead><tr><th></th>${COLS.map((c,i)=>`<th>${c.t}<small>${c.o}</small><div class="prog" aria-hidden="true"><i style="width:${cnt[i]/tot[i]*100}%"></i></div></th>`).join("")}</tr></thead>
+   <tbody>${ROWS.map((r,ri)=>`<tr><th class="row">${r[0]}</th>${r[1].map((c,ci)=>`<td><button class="cell" role="checkbox" aria-checked="${!!done[ri+"-"+ci]}" data-k="${ri}-${ci}"><span class="cb"></span><span>${c}</span></button></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $$("#rm .cell").forEach(b=>onAct(b,()=>{const k=b.dataset.k; done[k]=!done[k]; drawRM(); const f=$(`#rm .cell[data-k="${k}"]`); if(f) f.focus();}));
+}
+function drawDecs(){
+  $("#decs").innerHTML = DECS.map((d,i)=>`<button class="dec" aria-pressed="${decs[i]}" data-i="${i}"><b>${d.t}</b><span>${d.s}</span><span class="ap">${decs[i]?"Aprobada en esta reunión":"Pendiente de decisión. Un clic para aprobar."}</span></button>`).join("");
+  $$("#decs .dec").forEach(b=>onAct(b,()=>{const i=+b.dataset.i; decs[i]=!decs[i]; drawDecs(); const f=$(`#decs .dec[data-i="${i}"]`); if(f) f.focus();}));
+}
+drawRM(); drawDecs();
+
+/* ===== TEMAS: aciertos, fallas y pasos marcables ===== */
+function ringSvg(v){ const r=44,c=2*Math.PI*r,f=c*v/5; return `<svg width="116" height="116" viewBox="0 0 116 116" aria-hidden="true"><circle cx="58" cy="58" r="${r}" fill="none" stroke="#DDE9B8" stroke-width="12"/><circle cx="58" cy="58" r="${r}" fill="none" stroke="#99C221" stroke-width="12" stroke-linecap="round" stroke-dasharray="${f.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 58 58)"/></svg>`; }
+function pdots(n,t,ok){ return `<div class="t-pd" aria-hidden="true">${Array.from({length:t},(_,i)=>`<i class="${i<n?(ok?"f ok":"f"):""}"></i>`).join("")}</div>`; }
+function metric(m,side){
+  if(m.k==="ring") return `<div class="t-m"><div class="t-g">${ringSvg(m.v)}<b>${F(m.v)}<small>/5</small></b></div><div class="t-lab">${m.l}</div><div class="t-src">${m.s}</div></div>`;
+  if(m.k==="big") return `<div class="t-m"><div class="t-big">${m.x}<small> ${m.u}</small></div><div class="t-spacer"></div><div class="t-lab">${m.l}</div><div class="t-src">${m.s}</div></div>`;
+  return `<div class="t-m"><div class="t-big ${m.ok?"gr":""}">${m.n}<small> de ${m.t}</small></div>${pdots(m.n,m.t,m.ok)}<div class="t-lab">${m.l}</div><div class="t-src">${m.s}</div></div>`;
+}
+const themeDone = THEMES.map(t=>t.steps.map(()=>false));
+function drawTheme(i){
+  const T=THEMES[i], el=$("#th"+i), dn=themeDone[i], n=dn.filter(Boolean).length;
+  const icOk='<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#fff"/><path d="M8 15.5l5 5 9-10" fill="none" stroke="#587410" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const icFa='<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#fff"/><path d="M15 7.5v9.5" stroke="#A8431A" stroke-width="3.6" stroke-linecap="round"/><circle cx="15" cy="22.2" r="2.1" fill="#A8431A"/></svg>';
+  el.innerHTML = `<section class="t-blk ok"><div class="t-hd">${icOk}${T.okT}</div><div class="t-row">${T.ok.map(metric).join("")}</div>${T.okFoot?`<div class="t-foot">${T.okFoot.map(c=>`<span>${c}</span>`).join("")}</div>`:""}</section>
+   <section class="t-blk fa"><div class="t-hd">${icFa}${T.faT}</div><div class="t-row">${T.fa.map(metric).join("")}</div></section>
+   <section class="t-steps"><div class="t-sh"><h2>Próximos pasos</h2><div class="t-bar"><div class="t-track"><div class="t-fill" style="width:${n/T.steps.length*100}%"></div></div><span class="t-pct">${n} de ${T.steps.length}</span></div></div>
+   <div class="t-ck">${T.steps.map((s,k)=>`<button class="t-st" role="checkbox" aria-checked="${dn[k]}" data-k="${k}"><span class="t-bx"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${s}</span></button>`).join("")}</div></section>`;
+  $$("#th"+i+" .t-st").forEach(b=>onAct(b,()=>{const k=+b.dataset.k; dn[k]=!dn[k]; drawTheme(i); const f=$(`#th${i} .t-st[data-k="${k}"]`); if(f) f.focus();}));
+}
+THEMES.forEach((_,i)=>drawTheme(i));
+
+/* ===== S3 ENTREVISTAS ===== */
+function drawEntr(){
+  const people=Array.from({length:26},()=>`<i class="f"></i>`).join("");
+  $("#s3wrap").innerHTML = `<section class="t-blk ok" style="height:300px"><div class="t-hd"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#fff"/><path d="M8 15.5l5 5 9-10" fill="none" stroke="#587410" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lo que funciona</div>
+    <div class="en-ok"><div class="en-big"><b>17</b><span>de 19 conversaciones en clientes tienen algo que funciona y no conviene tocar</span></div>
+    <ul>${ENTR_OK.map(t=>`<li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#99C221"/><path d="M6 11.5l3.5 3.5 6-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`).join("")}</ul></div></section>
+   <section class="t-blk fa" style="height:300px"><div class="t-hd"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#fff"/><path d="M15 7.5v9.5" stroke="#A8431A" stroke-width="3.6" stroke-linecap="round"/><circle cx="15" cy="22.2" r="2.1" fill="#A8431A"/></svg>Lo que más se repite</div>
+    <div class="en-fa">${ENTR_FA.map(r=>`<div class="en-r"><div class="en-l">${r[0]}<em>${r[1]}</em></div><div class="en-b"><i style="width:${r[2]/r[3]*100}%"></i></div><b>${r[2]}<small> de ${r[3]}</small></b></div>`).join("")}</div></section>
+   <section class="t-steps en-people"><div class="en-p">${people}</div><div class="en-t"><b>26</b><span>entrevistas realizadas, una por persona: 7 en la central y 19 en clientes.</span></div></section>`;
+}
+drawEntr();
+
+/* ===== S13 OBJETIVOS 2027 ===== */
+const objDone = OBJ.map(()=>false); const calTxt = CAL.map(x=>x[1]);
+function drawObj(){
+  const n=objDone.filter(Boolean).length, w=$("#s13wrap");
+  w.innerHTML = `<section class="ob-l"><div class="t-sh"><h2>Objetivos</h2><div class="t-bar"><div class="t-track"><div class="t-fill" style="width:${n/OBJ.length*100}%"></div></div><span class="t-pct">${n} de ${OBJ.length}</span></div></div>
+    <div class="ob-list">${OBJ.map((o,k)=>`<button class="t-st ob" role="checkbox" aria-checked="${objDone[k]}" data-k="${k}"><span class="t-bx"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>${o.t}</b><em>${o.s}</em></span></button>`).join("")}</div></section>
+   <section class="ob-r"><h2>Calendario de charlas de prevención 2027</h2><div class="cal">${CAL.map((m,i)=>`<div class="cm ${m[3]||""}"><b>${m[0]}</b><span class="ct">${m[1]}</span><em>${m[2]}</em></div>`).join("")}</div>
+    <p class="note-small" style="margin:8px 0 0"><b style="color:var(--blue-d)">Azul</b>: campaña comercial. <b style="color:var(--green-d)">Verde</b>: ya armado. Para clientes y personal (a confirmar).</p></section>`;
+  $$("#s13wrap .t-st").forEach(b=>onAct(b,()=>{const k=+b.dataset.k; objDone[k]=!objDone[k]; drawObj(); const f=$(`#s13wrap .t-st[data-k="${k}"]`); if(f) f.focus();}));
+}
+drawObj();
+
+/* ===== S14 CALENDARIO PARA REDES ===== */
+let selR=0;
+function drawRedes(){
+  const R=REDES[selR];
+  let g=`<div class="rd-grid"><div></div>${REDES.map((r,i)=>`<button class="rd-h ${i===selR?"sel":""}" data-m="${i}" aria-pressed="${i===selR}">${r.ab}</button>`).join("")}`;
+  LANES.forEach((l,li)=>{
+    g+=`<div class="rd-l" style="grid-row:${li+2};grid-column:1">${l[0]}</div>`;
+    l[2].forEach(c=>{ const wide=c[1]>c[0]; g+=`<button class="rd-c ${l[1]} ${!wide&&selR===c[0]?"on":""}" style="grid-row:${li+2};grid-column:${c[0]+2} / span ${c[1]-c[0]+1}" data-m="${wide&&selR>=c[0]&&selR<=c[1]?selR:c[0]}">${c[2]}</button>`; });
+  });
+  g+='</div>';
+  const det=`<div class="rd-d"><div class="rd-dh"><b>${R.m}</b><span>${R.tema}</span></div>
+   <div class="rd-cols"><div><em>Fechas clave</em><p>${R.fechas}</p></div><div><em>Formatos sugeridos</em><p>${R.fmt}</p></div><div><em>Mensaje central</em><p>${R.msg}</p></div>${R.ex?`<div class="rd-ex"><em>Del mes</em><p>${R.ex}</p></div>`:""}</div></div>`;
+  $("#s14wrap").innerHTML=g+det;
+  $$("#s14wrap [data-m]").forEach(b=>onAct(b,()=>{selR=+b.dataset.m; drawRedes(); say(REDES[selR].m); const f=$(`#s14wrap .rd-h[data-m="${selR}"]`); if(f) f.focus();}));
+}
+drawRedes();
+
+/* ===== NAVEGACIÓN, NOTAS, FUENTES ===== */
+const slides=$$(".slide"); let cur=0;
+function drawRail(){
+  const N=slides.length, W=330,H=36, xs=i=>14+i*(302/(N-1));
+  const svg=svgEl("svg",{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:"navigation","aria-label":"Diapositivas"});
+  svgEl("line",{x1:xs(0),x2:xs(N-1),y1:10,y2:10,stroke:"#C8D5E8","stroke-width":2},svg);
+  const arc=svgEl("path",{d:`M${xs(N-1)} 17 C${xs(N-1)} 40 ${xs(0)} 40 ${xs(0)} 19`,fill:"none",stroke:"#99C221","stroke-width":2,"stroke-dasharray":"3 3","marker-end":"url(#rah)"},svg);
+  const defs=svgEl("defs",{},svg); const mk=svgEl("marker",{id:"rah",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto"},defs); svgEl("path",{d:"M1 1L9 5L1 9z",fill:"#99C221"},mk);
+  const lab=svgEl("text",{x:W/2,y:34,"text-anchor":"middle","font-size":10.5,fill:"#587410","font-weight":600},svg); lab.textContent="ciclo cerrado: se vuelve a medir";
+  for(let i=0;i<N;i++){
+    const g=svgEl("g",{tabindex:0,role:"button","aria-label":`Diapositiva ${i+1}: ${TITLES[i]}`,"data-tip":`${i+1}. ${TITLES[i]}`,"data-r":i,style:"cursor:pointer"},svg);
+    svgEl("circle",{cx:xs(i),cy:10,r:14,fill:"transparent"},g);
+    svgEl("circle",{class:"rd",cx:xs(i),cy:10,r:i===cur?6.5:4.5,fill:i===cur?"#99C221":(i<cur?"#205599":"#fff"),stroke:i===cur?"#587410":"#205599","stroke-width":2},g);
+    onAct(g,()=>go(i));
+  }
+  const r=$("#rail"); r.innerHTML=""; r.appendChild(svg);
+}
+function drawNotes(){
+  $("#notes").innerHTML = `<h4>Notas del presentador · diapositiva ${cur+1}: ${TITLES[cur]}</h4><ul>${NOTES[cur].map(n=>`<li>${n}</li>`).join("")}</ul>`;
+}
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i)); cur=i;
+  slides.forEach((s,k)=>s.classList.toggle("on",k===i));
+  history.replaceState(null,"","#"+(i+1));
+  drawRail(); drawNotes(); say(`Diapositiva ${i+1}: ${TITLES[i]}`);
+}
+function fit(){
+  const st=$("#stage");
+  if(innerWidth<900){
+    document.body.classList.add("reader");
+    const z=innerWidth/1280; slides.forEach(s=>{s.style.zoom=z; s.classList.add("on");});
+    st.style.transform="none"; return;
+  }
+  document.body.classList.remove("reader");
+  slides.forEach((s,k)=>{s.style.zoom=""; s.classList.toggle("on",k===cur);});
+  const s=Math.min(innerWidth/1280,innerHeight/720);
+  st.style.transform=`translate(${(innerWidth-1280*s)/2}px,${(innerHeight-720*s)/2}px) scale(${s})`;
+}
+addEventListener("resize",fit);
+$("#stage").addEventListener("scroll",e=>{e.target.scrollTop=0;e.target.scrollLeft=0;});
+$$(".slide").forEach(s=>s.addEventListener("scroll",()=>{s.scrollTop=0;s.scrollLeft=0;}));
+$$(".body").forEach(s=>s.addEventListener("scroll",()=>{s.scrollTop=0;s.scrollLeft=0;}));
+function toggleNotes(){ const n=$("#notes"); const on=n.style.display!=="block"; n.style.display=on?"block":"none"; $("#bNotes").setAttribute("aria-pressed",on); }
+function toggleSrc(force){ const s=$("#src"); const on=force!==undefined?force:s.style.display!=="block"; s.style.display=on?"block":"none"; if(on){ s.querySelector("button").focus(); } }
+$("#src").innerHTML = `<button class="btn x" id="srcx">Cerrar</button><h2>Fuentes y límites</h2>${SOURCES.map(s=>`<h4>${s[0]}</h4><ul>${s[1].map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}`;
+$("#srcx").onclick=()=>toggleSrc(false);
+$("#bNotes").onclick=toggleNotes; $("#bSrc").onclick=()=>toggleSrc();
+$("#bFs").onclick=()=>{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); };
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea")) return;
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key;
+  if(k==="Escape"){ toggleSrc(false); return; }
+  if(k==="ArrowRight"||k==="PageDown"){ e.preventDefault(); go(cur+1); }
+  else if(k==="ArrowLeft"||k==="PageUp"){ e.preventDefault(); go(cur-1); }
+  else if(k===" "&&!e.target.matches("button,[role=button],[role=checkbox]")){ e.preventDefault(); go(cur+1); }
+  else if(k==="Home"){ go(0); } else if(k==="End"){ go(slides.length-1); }
+  else if(k==="n"||k==="N"){ toggleNotes(); }
+  else if(k==="s"||k==="S"){ toggleSrc(); }
+  else if(k==="f"||k==="F"){ $("#bFs").click(); }
+  else if(/^[1-9]$/.test(k)){ go(+k-1); } else if(k==="0"){ go(9); }
+});
+let tx=null;
+document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener("touchend",e=>{ if(tx===null||document.body.classList.contains("reader")) return; const dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>70) go(cur+(dx<0?1:-1)); tx=null; });
+const h=parseInt(location.hash.slice(1)); go(h>=1&&h<=slides.length?h-1:0); fit();
+
+</script></body></html>
